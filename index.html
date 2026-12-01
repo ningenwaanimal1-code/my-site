@@ -527,15 +527,27 @@ var DATA = /*DATA*/{
     bodyReq.textContent = kind() === "媒体資料のご請求" ? "任意" : "必須";
   });
   function v(id) { return document.getElementById(id).value.trim(); }
+  // 全角の＠や．、見えない文字が混ざっていても受け付けられるように整える
+  function cleanEmail() {
+    var el = document.getElementById("f-email");
+    var c = el.value.normalize("NFKC").replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF\s]/g, "");
+    if (c !== el.value) el.value = c;
+    return c;
+  }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var missing = [];
     if (!v("f-company")) missing.push("会社名");
     if (!v("f-name")) missing.push("ご担当者名");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("f-email"))) missing.push("メールアドレス");
+    var mail = cleanEmail();
+    if (!mail) missing.push("メールアドレス");
     if (kind() !== "媒体資料のご請求" && !v("f-body")) missing.push("ご相談内容");
-    if (missing.length) {
-      err.textContent = missing.join("、") + "を入力してください。";
+    var badMail = mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail);
+    if (missing.length || badMail) {
+      var msg = [];
+      if (missing.length) msg.push(missing.join("、") + "を入力してください。");
+      if (badMail) msg.push("メールアドレスの形をご確認ください（例：name@example.com）。");
+      err.textContent = msg.join("");
       err.hidden = false; return;
     }
     err.hidden = true;
@@ -544,7 +556,7 @@ var DATA = /*DATA*/{
       "ご用件：" + kind(),
       "会社名：" + v("f-company"),
       "ご担当者名：" + v("f-name"),
-      "メールアドレス：" + v("f-email"),
+      "メールアドレス：" + mail,
       "ご希望の時期：" + (v("f-when") || "未記入"),
       "ご予算：" + (v("f-budget") || "未記入"),
       "",
@@ -572,7 +584,7 @@ var DATA = /*DATA*/{
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({
         _subject: subject, _template: "table", _captcha: "false",
-        "ご用件": kind(), "会社名": v("f-company"), "ご担当者名": v("f-name"), email: v("f-email"),
+        "ご用件": kind(), "会社名": v("f-company"), "ご担当者名": v("f-name"), email: mail,
         "ご希望の時期": v("f-when") || "未記入", "ご予算": v("f-budget") || "未記入", "ご相談内容": v("f-body") || "（なし）"
       })
     }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
