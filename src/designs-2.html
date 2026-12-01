@@ -1,0 +1,366 @@
+<title>人間スペシャル 3案</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: sticky tab bar switches three full-width designs; each keeps a narrow left-aligned column and an 8px spacing grid. */
+:root {
+  --c-bg: #F2F2F4; --c-fg: #1D1D1F; --c-muted: #6E6E73; --c-line: #D2D2D7; --c-on: #1D1D1F; --c-on-fg: #FFFFFF;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --c-bg: #111113; --c-fg: #F5F5F7; --c-muted: #98989D; --c-line: #2C2C2E; --c-on: #F5F5F7; --c-on-fg: #111113; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --c-bg: #111113; --c-fg: #F5F5F7; --c-muted: #98989D; --c-line: #2C2C2E; --c-on: #F5F5F7; --c-on-fg: #111113; color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+body { background: var(--c-bg); color: var(--c-fg); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--c-bg); }
+
+.bar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: var(--c-bg); border-bottom: 1px solid var(--c-line);
+  padding-block: 8px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.bar-inner { max-width: 560px; margin: 0 auto; display: grid; gap: 8px; }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tab { font: inherit; font-size: 13px; font-weight: 600; padding: 8px 4px; border-radius: 999px; border: 1px solid var(--c-line); background: transparent; color: var(--c-fg); cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--c-on); color: var(--c-on-fg); border-color: var(--c-on); }
+.tab:focus-visible { outline: 2px solid var(--c-fg); outline-offset: 2px; }
+.note { margin: 0; font-size: 12px; line-height: 1.6; color: var(--c-muted); }
+
+.view { position: relative; min-height: calc(100vh - 96px); font-size: 17px; line-height: 1.6; }
+.col {
+  position: relative; max-width: 560px; margin: 0 auto;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+}
+.view ul { list-style: none; margin: 0; padding: 0; }
+.view h1, .view h2, .view h3, .view p { margin: 0; }
+.view a { color: inherit; text-decoration: none; }
+.view a:focus-visible, .view button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+svg.i { width: 24px; height: 24px; flex: none; }
+.copy { font: inherit; font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 999px; cursor: pointer; background: transparent; color: inherit; border: 1px solid currentColor; opacity: .8; }
+.copy:hover { opacity: 1; }
+.addr { overflow-wrap: anywhere; user-select: all; }
+
+/* ---------- 1 ライト ---------- */
+.v1 { background: #F5F5F7; color: #1D1D1F; }
+.v1 .col { padding-block: 64px 48px; display: grid; gap: 48px; }
+.v1 .av { width: 80px; height: 80px; border-radius: 50%; background: #FFFFFF; display: grid; place-items: center; font-size: 32px; font-weight: 600; }
+.v1 .hero { display: grid; gap: 16px; }
+.v1 h1 { font-size: clamp(40px, 11vw, 64px); line-height: 1.1; font-weight: 700; letter-spacing: -.01em; }
+.v1 .lead { color: #6E6E73; }
+.v1 .card { background: #FFFFFF; border-radius: 24px; padding: 32px 24px; }
+.v1 .shop { display: grid; gap: 8px; overflow: hidden; padding-bottom: 0; }
+.v1 .tag { font-size: 14px; font-weight: 600; color: #B64400; }
+.v1 .shop h2 { font-size: 48px; line-height: 1.1; font-weight: 700; }
+.v1 .shop p { color: #6E6E73; }
+.v1 .actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 16px; }
+.v1 .pill { display: inline-block; padding: 8px 24px; border-radius: 999px; background: #0071E3; color: #FFFFFF; font-size: 16px; font-weight: 500; }
+.v1 .pill:hover { background: #0077ED; }
+.v1 .more { color: #0066CC; font-size: 16px; }
+.v1 .more:hover { text-decoration: underline; }
+.v1 .tee { margin: 24px -24px 0; display: grid; place-items: center; padding-block: 32px; background: linear-gradient(#FFFFFF, #F0F0F2); }
+.v1 .tee svg { width: 48%; height: auto; color: #86868B; }
+.v1 .label { font-size: 24px; font-weight: 700; margin-bottom: 16px; }
+.v1 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.v1 .tile { background: #FFFFFF; border-radius: 20px; padding: 16px; aspect-ratio: 1 / 1; display: flex; flex-direction: column; justify-content: space-between; transition: transform .2s; }
+.v1 .tile:hover { transform: scale(1.02); }
+.v1 .tile span { font-size: 15px; font-weight: 600; }
+.v1 .contact { display: grid; gap: 16px; }
+.v1 .contact h2 { font-size: 24px; font-weight: 700; }
+.v1 .contact p { color: #6E6E73; font-size: 15px; }
+.v1 .mail { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 16px; border-radius: 16px; background: #F5F5F7; font-weight: 600; }
+.v1 .foot { font-size: 12px; color: #86868B; }
+
+/* ---------- 2 ビッグタイポ ---------- */
+.v2 { background: #000000; color: #F5F5F7; }
+.v2 .hero { padding-block: 64px 64px; }
+.v2 .eyebrow { font-size: 13px; letter-spacing: .08em; color: #86868B; margin-bottom: 24px; }
+.v2 h1 { font-size: min(18vw, 128px); line-height: 1; font-weight: 800; letter-spacing: -.04em; }
+.v2 h1 span { display: block; }
+.v2 h1 span + span { color: #6E6E73; }
+.v2 .lead { margin-top: 24px; color: #A1A1A6; }
+.v2 .band { background: #111113; padding-block: 64px; }
+.v2 .band .col { display: grid; gap: 8px; }
+.v2 .band .tag { font-size: 13px; letter-spacing: .08em; color: #86868B; }
+.v2 .band h2 { font-size: min(20vw, 96px); line-height: 1; font-weight: 800; letter-spacing: -.03em; }
+.v2 .band p { color: #A1A1A6; }
+.v2 .band svg.big { width: 64%; max-width: 280px; height: auto; color: #F5F5F7; margin: 32px 0 16px; }
+.v2 .pill { justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 999px; background: #F5F5F7; color: #000; font-weight: 600; font-size: 16px; margin-top: 16px; }
+.v2 .pill svg { width: 16px; height: 16px; }
+.v2 .sec { padding-block: 64px 0; display: grid; gap: 24px; }
+.v2 .sec h2 { font-size: 32px; line-height: 1.2; font-weight: 800; letter-spacing: -.02em; }
+.v2 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.v2 .chip { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px 12px 16px; border-radius: 999px; border: 1px solid #333336; font-weight: 600; transition: background .2s, border-color .2s; }
+.v2 .chip:hover { background: #1C1C1E; border-color: #48484A; }
+.v2 .chip svg.i { width: 20px; height: 20px; }
+.v2 .mail { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 22px; font-weight: 700; }
+.v2 .hint { color: #86868B; font-size: 15px; }
+.v2 .foot { padding-block: 64px 48px; font-size: 12px; color: #6E6E73; }
+
+/* ---------- 3 ガラス ---------- */
+.v3 { background: #E6E8EC; color: #1C1C1E; overflow: hidden; }
+.v3 canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.v3 .col { padding-block: 48px; display: grid; gap: 16px; }
+.v3 .glass {
+  background: rgba(255, 255, 255, .55);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, .8);
+  border-radius: 24px; padding: 24px;
+  box-shadow: 0 8px 32px rgba(40, 48, 64, .06);
+}
+.v3 .me { display: grid; gap: 16px; }
+.v3 .av { width: 72px; height: 72px; border-radius: 50%; background: rgba(255,255,255,.8); display: grid; place-items: center; font-size: 28px; font-weight: 600; }
+.v3 h1 { font-size: clamp(36px, 10vw, 56px); line-height: 1.1; font-weight: 700; letter-spacing: -.01em; }
+.v3 .lead { color: #5B5E66; }
+.v3 .shop { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 16px; align-items: center; }
+.v3 .shop .tag { font-size: 13px; color: #5B5E66; }
+.v3 .shop h2 { font-size: 32px; line-height: 1.2; font-weight: 700; }
+.v3 .shop p { font-size: 15px; color: #5B5E66; }
+.v3 .shop svg.tee { width: 96px; height: 96px; color: #3A3A3C; }
+.v3 .pill { grid-column: 1 / -1; justify-self: start; padding: 12px 24px; border-radius: 999px; background: #1C1C1E; color: #FFFFFF; font-weight: 600; font-size: 16px; }
+.v3 .list { padding: 8px; }
+.v3 .row { display: grid; grid-template-columns: 24px minmax(0, 1fr) 16px; gap: 16px; align-items: center; padding: 16px; border-radius: 16px; transition: background .2s; }
+.v3 .row:hover { background: rgba(255, 255, 255, .6); }
+.v3 .row b { display: block; font-weight: 600; line-height: 1.4; }
+.v3 .row small { display: block; font-size: 14px; color: #5B5E66; line-height: 1.4; }
+.v3 .chev { width: 16px; height: 16px; color: #8E8E93; }
+.v3 .contact { display: grid; gap: 16px; }
+.v3 .contact h2 { font-size: 22px; font-weight: 700; }
+.v3 .contact p { font-size: 15px; color: #5B5E66; }
+.v3 .mail { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 16px; border-radius: 16px; background: rgba(255,255,255,.6); font-weight: 600; }
+.v3 .foot { padding: 8px 8px 0; font-size: 12px; color: #5B5E66; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ic-tt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+    <symbol id="ic-yt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3V9Z"/></symbol>
+    <symbol id="ic-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></symbol>
+    <symbol id="ic-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 5 5-5 5"/></symbol>
+    <symbol id="ic-out" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5"/></symbol>
+    <symbol id="ic-tee" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" d="M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3c0 1.7-1.8 3-4 3S8 4.7 8 3Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="bar">
+  <div class="bar-inner">
+    <div class="tabs" role="tablist" aria-label="デザイン案">
+      <button class="tab" role="tab" id="tab-v1" data-v="v1" aria-selected="true">1 ライト</button>
+      <button class="tab" role="tab" id="tab-v2" data-v="v2" aria-selected="false">2 ビッグタイポ</button>
+      <button class="tab" role="tab" id="tab-v3" data-v="v3" aria-selected="false">3 ガラス</button>
+    </div>
+    <p class="note" id="note"></p>
+  </div>
+</header>
+
+<main>
+  <!-- 1 ライト -->
+  <section class="view v1" data-view="v1" role="tabpanel" aria-labelledby="tab-v1">
+    <div class="col">
+      <div class="hero">
+        <div class="av" aria-hidden="true">人</div>
+        <h1>人間スペシャル</h1>
+        <p class="lead">TikTok・YouTube・Instagramで動画を投稿しています。</p>
+      </div>
+
+      <article class="card shop">
+        <span class="tag">BASEで販売中</span>
+        <h2>人間T</h2>
+        <p>人間スペシャルのオリジナルTシャツ。</p>
+        <div class="actions">
+          <a class="pill" href="https://thebase.com/" target="_blank" rel="noopener">購入する</a>
+          <a class="more" href="https://thebase.com/" target="_blank" rel="noopener">ほかのグッズを見る ›</a>
+        </div>
+        <div class="tee"><svg aria-hidden="true"><use href="#ic-tee"/></svg></div>
+      </article>
+
+      <section>
+        <h2 class="label">SNS</h2>
+        <ul class="tiles">
+          <li><a class="tile" href="https://www.tiktok.com/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#ic-tt"/></svg><span>TikTok</span></a></li>
+          <li><a class="tile" href="https://www.youtube.com/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#ic-yt"/></svg><span>YouTube</span></a></li>
+          <li><a class="tile" href="https://www.instagram.com/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#ic-ig"/></svg><span>Instagram</span></a></li>
+        </ul>
+      </section>
+
+      <section class="card contact">
+        <h2>お仕事・コラボのご依頼</h2>
+        <p>企業案件・コラボのご相談はメールでお送りください。会社名、ご依頼の内容、ご希望の時期、ご予算をお書き添えください。</p>
+        <div class="mail"><span class="addr">contact@example.com</span><button class="copy" type="button">コピー</button></div>
+        <a class="more" href="mailto:contact@example.com">メールを送る ›</a>
+      </section>
+
+      <p class="foot">© 2026 人間スペシャル</p>
+    </div>
+  </section>
+
+  <!-- 2 ビッグタイポ -->
+  <section class="view v2" data-view="v2" role="tabpanel" aria-labelledby="tab-v2" hidden>
+    <div class="col hero">
+      <p class="eyebrow">TikTok / YouTube / Instagram</p>
+      <h1><span>人間</span><span>スペシャル</span></h1>
+      <p class="lead">TikTok・YouTube・Instagramで動画を投稿しています。</p>
+    </div>
+
+    <div class="band">
+      <div class="col">
+        <span class="tag">BASEで販売中</span>
+        <h2>人間T</h2>
+        <p>人間スペシャルのオリジナルTシャツ。</p>
+        <svg class="big" aria-hidden="true"><use href="#ic-tee"/></svg>
+        <a class="pill" href="https://thebase.com/" target="_blank" rel="noopener">ショップを見る <svg aria-hidden="true"><use href="#ic-out"/></svg></a>
+      </div>
+    </div>
+
+    <div class="col sec">
+      <h2>SNS</h2>
+      <ul class="chips">
+        <li><a class="chip" href="https://www.tiktok.com/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#ic-tt"/></svg>TikTok</a></li>
+        <li><a class="chip" href="https://www.youtube.com/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#ic-yt"/></svg>YouTube</a></li>
+        <li><a class="chip" href="https://www.instagram.com/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#ic-ig"/></svg>Instagram</a></li>
+      </ul>
+    </div>
+
+    <div class="col sec">
+      <h2>お仕事・コラボ</h2>
+      <div class="mail"><span class="addr">contact@example.com</span><button class="copy" type="button">コピー</button></div>
+      <p class="hint">会社名、ご依頼の内容、ご希望の時期、ご予算をお書き添えください。</p>
+    </div>
+
+    <div class="col foot">© 2026 人間スペシャル</div>
+  </section>
+
+  <!-- 3 ガラス -->
+  <section class="view v3" data-view="v3" role="tabpanel" aria-labelledby="tab-v3" hidden>
+    <canvas id="mesh" aria-hidden="true"></canvas>
+    <div class="col">
+      <div class="glass me">
+        <div class="av" aria-hidden="true">人</div>
+        <h1>人間スペシャル</h1>
+        <p class="lead">TikTok・YouTube・Instagramで動画を投稿しています。</p>
+      </div>
+
+      <article class="glass shop">
+        <div>
+          <span class="tag">BASEで販売中</span>
+          <h2>人間T</h2>
+          <p>オリジナルTシャツ</p>
+        </div>
+        <svg class="tee" aria-hidden="true"><use href="#ic-tee"/></svg>
+        <a class="pill" href="https://thebase.com/" target="_blank" rel="noopener">ショップを見る</a>
+      </article>
+
+      <ul class="glass list">
+        <li><a class="row" href="https://www.tiktok.com/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#ic-tt"/></svg><span><b>TikTok</b><small>ショート動画</small></span><svg class="chev" aria-hidden="true"><use href="#ic-chev"/></svg></a></li>
+        <li><a class="row" href="https://www.youtube.com/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#ic-yt"/></svg><span><b>YouTube</b><small>動画</small></span><svg class="chev" aria-hidden="true"><use href="#ic-chev"/></svg></a></li>
+        <li><a class="row" href="https://www.instagram.com/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#ic-ig"/></svg><span><b>Instagram</b><small>写真・リール</small></span><svg class="chev" aria-hidden="true"><use href="#ic-chev"/></svg></a></li>
+      </ul>
+
+      <section class="glass contact">
+        <h2>お仕事・コラボのご依頼</h2>
+        <div class="mail"><span class="addr">contact@example.com</span><button class="copy" type="button">コピー</button></div>
+        <p>会社名、ご依頼の内容、ご希望の時期、ご予算をお書き添えください。</p>
+      </section>
+
+      <p class="foot">© 2026 人間スペシャル</p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var notes = {
+    v1: "ライト：Apple公式サイトのような明るい白。人間Tを商品ページ風に大きく見せます。",
+    v2: "ビッグタイポ：黒に特大の文字。名前とTシャツを主役にした、いちばん強い印象の案。",
+    v3: "ガラス：ゆっくり動く淡い背景に、すりガラスのカード。iPhoneの画面のような柔らかさ。"
+  };
+  var tabs = document.querySelectorAll(".tab");
+  var views = document.querySelectorAll(".view");
+  var note = document.getElementById("note");
+  var current = "v1";
+
+  function show(id) {
+    if (!notes[id]) id = "v1";
+    current = id;
+    views.forEach(function (v) { v.hidden = v.dataset.view !== id; });
+    tabs.forEach(function (t) { t.setAttribute("aria-selected", t.dataset.v === id ? "true" : "false"); });
+    note.textContent = notes[id];
+    if (id === "v3") mesh.start(); else mesh.stop();
+  }
+
+  // Copy buttons
+  document.querySelectorAll(".copy").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var addr = btn.parentNode.querySelector(".addr");
+      function reset() { setTimeout(function () { btn.textContent = "コピー"; }, 2000); }
+      function fallback() {
+        var r = document.createRange(); r.selectNodeContents(addr);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        btn.textContent = "選択しました"; reset();
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr.textContent.trim()).then(function () { btn.textContent = "コピーしました"; reset(); }, fallback);
+      } else { fallback(); }
+    });
+  });
+
+  // Soft moving background for design 3
+  var mesh = (function () {
+    var c = document.getElementById("mesh");
+    var ctx = c.getContext && c.getContext("2d");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var w = 0, h = 0, raf = 0, on = false;
+    var blobs = [
+      { c: "176,200,226", a: 0.9, r: 0.55, px: 0.15, py: 0.15, sx: 0.19, sy: 0.13, o: 0.0 },
+      { c: "232,214,190", a: 0.9, r: 0.50, px: 0.90, py: 0.30, sx: 0.13, sy: 0.17, o: 1.7 },
+      { c: "206,210,220", a: 0.9, r: 0.60, px: 0.30, py: 0.75, sx: 0.11, sy: 0.21, o: 3.1 },
+      { c: "255,255,255", a: 0.8, r: 0.40, px: 0.70, py: 0.85, sx: 0.17, sy: 0.11, o: 4.6 }
+    ];
+    function size() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = c.clientWidth; h = c.clientHeight;
+      if (!w || !h) return;
+      c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function draw(t) {
+      if (!w || !h) return;
+      var s = t / 1000;
+      ctx.fillStyle = "#E6E8EC"; ctx.fillRect(0, 0, w, h);
+      blobs.forEach(function (b) {
+        var cx = w * (b.px + 0.15 * Math.sin(s * b.sx + b.o));
+        var cy = h * (b.py + 0.10 * Math.cos(s * b.sy + b.o));
+        var R = Math.max(w, Math.min(h, w * 2)) * b.r;
+        var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);
+        g.addColorStop(0, "rgba(" + b.c + "," + b.a + ")");
+        g.addColorStop(1, "rgba(" + b.c + ",0)");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+      });
+    }
+    function loop(t) { draw(t); raf = requestAnimationFrame(loop); }
+    function start() {
+      if (!ctx) return;
+      on = true; size(); cancelAnimationFrame(raf);
+      if (reduce) draw(0); else raf = requestAnimationFrame(loop);
+    }
+    function stop() { on = false; cancelAnimationFrame(raf); }
+    if (ctx && window.ResizeObserver) new ResizeObserver(function () { if (on) { size(); if (reduce) draw(0); } }).observe(c);
+    document.addEventListener("visibilitychange", function () { if (document.hidden) cancelAnimationFrame(raf); else if (on) start(); });
+    return { start: start, stop: stop };
+  })();
+
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      if (location.hash !== "#" + t.dataset.v) location.hash = t.dataset.v; else show(t.dataset.v);
+      window.scrollTo(0, 0);
+    });
+  });
+  window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
+  show(location.hash.slice(1));
+})();
+</script>
