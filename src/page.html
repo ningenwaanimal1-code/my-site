@@ -263,15 +263,15 @@ footer .col { padding-left: max(24px, env(safe-area-inset-left, 0px)); }
 /* ここの数字とURLを書き換えるとページ全体に反映されます */
 var DATA = {
   followersSample: false,             // フォロワー数が仮なら true
-  stockSample: true,                  // 在庫が本物の数字になったら false に
+  stockSample: false,                 // 在庫が仮の数字なら true
   updated: "2026年12月1日",
   email: "ningenwaanimal1@gmail.com",
-  shop: "https://linktr.ee/ningenspecial",   // TODO: BASEの人間TページURLに差し替え
-  stock: { limit: 1000, sold: 640 },
+  shop: "https://kouseigoods.theshop.jp/items/71299047",
+  stock: { limit: 1000, sold: 222 },   // sold = 売れた枚数（残り = 1000 - sold）
   // followers を null にすると「—」表示になり、合計から外れます
   sns: [
     { key: "tiktok",    name: "TikTok",    url: "https://www.tiktok.com/@ningenspecial",  followers: 942600 },
-    { key: "youtube",   name: "YouTube",   url: "https://www.youtube.com/@ningenwaanimal", followers: 296000 },
+    { key: "youtube",   name: "YouTube",   url: "https://www.youtube.com/@ningenspecial", followers: 296000 },
     { key: "instagram", name: "Instagram", url: "https://www.instagram.com/ningenwaanimal/", followers: 19500 }
   ]
 };

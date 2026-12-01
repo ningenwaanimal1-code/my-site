@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>人間スペシャル</title>
+<meta name="description" content="人間スペシャルのSNS・人間T（限定1,000枚）・お仕事やコラボのご依頼はこちら。">
+<meta name="theme-color" content="#E6E8EC">
+<link rel="icon" href="assets/avatar.jpg">
+<link rel="apple-touch-icon" href="assets/avatar.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="人間スペシャル">
+<meta property="og:description" content="人間スペシャルのSNS・人間T（限定1,000枚）・お仕事やコラボのご依頼はこちら。">
+<meta property="og:url" content="https://ningenwaanimal1-code.github.io/my-site/">
+<meta property="og:image" content="https://ningenwaanimal1-code.github.io/my-site/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); } body { margin: 0; } img { max-width: 100%; }</style>
+<style>
+/* Layout: first screen = compact summary (profile, SNS tiles, 人間T, inquiry); below = followers, stock, inquiry form. Frosted cards over a slow pale background; 8px spacing grid. */
+:root {
+  --bg: #E6E8EC;
+  --fg: #1C1C1E;
+  --fg2: #5B5E66;
+  --fg3: #8A8D94;
+  --glass: rgba(255, 255, 255, .55);
+  --glass-hi: rgba(255, 255, 255, .75);
+  --edge: rgba(255, 255, 255, .85);
+  --hair: rgba(28, 28, 30, .08);
+  --ink: #1C1C1E;
+  --on-ink: #FFFFFF;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", system-ui, sans-serif;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font); font-size: 16px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+#mesh { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+h1, h2, h3, p { margin: 0; }
+ul { list-style: none; margin: 0; padding: 0; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+
+.col {
+  position: relative; z-index: 1;
+  max-width: 560px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4);
+  border: 1px solid var(--edge);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(40, 48, 64, .06);
+}
+.pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 8px 16px; border-radius: 999px; border: 0;
+  background: var(--ink); color: var(--on-ink);
+  font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  transition: opacity .2s;
+}
+.pill:hover { opacity: .85; }
+.pill.ghost { background: var(--glass-hi); color: var(--ink); border: 1px solid var(--hair); }
+.i { width: 24px; height: 24px; flex: none; }
+.sample { display: inline-block; padding: 0 8px; border-radius: 999px; background: rgba(28,28,30,.08); color: var(--fg2); font-size: 11px; font-weight: 600; line-height: 20px; vertical-align: middle; }
+.bar { height: 6px; border-radius: 999px; background: rgba(28, 28, 30, .08); overflow: hidden; }
+.bar > span { display: block; height: 100%; border-radius: inherit; background: var(--ink); }
+
+/* ---------- First screen ---------- */
+.first { padding-block: 24px 16px; display: grid; gap: 16px; }
+.me { display: flex; align-items: center; gap: 16px; padding: 0 8px; }
+.av { width: 64px; height: 64px; flex: none; border-radius: 50%; object-fit: cover; background: var(--glass-hi); border: 2px solid var(--edge); }
+.me h1 { font-size: 28px; line-height: 1.2; font-weight: 700; letter-spacing: -.01em; }
+.me p { font-size: 13px; color: var(--fg2); }
+
+.sns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.sns a { display: grid; gap: 8px; padding: 16px; border-radius: 20px; transition: transform .2s; }
+.sns a:hover { transform: translateY(-2px); }
+.sns b { display: block; font-size: 14px; font-weight: 600; line-height: 1.3; }
+.sns small { display: block; font-size: 13px; color: var(--fg2); line-height: 1.3; }
+
+.item { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px 16px; padding: 16px; align-items: center; }
+.photo { grid-row: span 2; display: block; }
+.photo img { display: block; width: 96px; height: 96px; object-fit: contain; filter: drop-shadow(0 8px 12px rgba(40, 48, 64, .14)); }
+.tee-hero { display: block; justify-self: center; width: 100%; max-width: 320px; }
+.tee-hero img { display: block; width: 100%; height: auto; filter: drop-shadow(0 16px 24px rgba(40, 48, 64, .16)); }
+.item .item-foot { grid-column: 2; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.item .item-foot .pill { justify-self: start; }
+.item-tag { font-size: 12px; color: var(--fg2); }
+.item h2 { font-size: 22px; line-height: 1.3; font-weight: 700; }
+.item-foot { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; }
+.stock-line { display: grid; gap: 8px; font-size: 13px; color: var(--fg2); }
+.stock-line strong { color: var(--fg); font-size: 15px; }
+
+.ask { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px; }
+.ask b { display: block; font-size: 14px; font-weight: 600; line-height: 1.4; }
+.ask small { display: block; font-size: 13px; color: var(--fg2); line-height: 1.4; }
+
+.more { justify-self: start; padding: 0 8px; font-size: 13px; color: var(--fg2); }
+.more:hover { color: var(--fg); }
+
+/* ---------- Detail sections ---------- */
+.details { padding-block: 32px 48px; display: grid; gap: 16px; }
+.card { padding: 24px; display: grid; gap: 16px; scroll-margin-top: 16px; }
+.eyebrow { font-size: 13px; color: var(--fg2); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.big { font-size: 48px; line-height: 1; font-weight: 700; letter-spacing: -.02em; }
+.big small { font-size: 18px; font-weight: 600; margin-left: 4px; letter-spacing: 0; }
+.asof { font-size: 12px; color: var(--fg3); }
+.breakdown { display: grid; gap: 16px; }
+.breakdown li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; }
+.breakdown .bar { grid-column: 2 / -1; }
+.breakdown b { font-weight: 600; }
+.breakdown span.n { font-weight: 600; }
+.breakdown span.p { color: var(--fg3); font-size: 13px; margin-left: 8px; }
+
+.stock-big { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.stock-meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--fg2); }
+
+.card h2 { font-size: 24px; line-height: 1.3; font-weight: 700; }
+.card .desc { color: var(--fg2); font-size: 15px; }
+form { display: grid; gap: 16px; }
+fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+legend, label.l { font-size: 13px; font-weight: 600; color: var(--fg2); padding: 0; }
+.req { color: var(--fg3); font-weight: 400; margin-left: 4px; }
+.kinds { display: flex; flex-wrap: wrap; gap: 8px; }
+.kinds input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.kinds label { padding: 8px 16px; border-radius: 999px; background: var(--glass-hi); border: 1px solid var(--hair); font-size: 14px; cursor: pointer; }
+.kinds input:checked + label { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+.kinds input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 2px; }
+.field { display: grid; gap: 8px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+input[type="text"], input[type="email"], textarea {
+  width: 100%; font: inherit; font-size: 16px; color: var(--fg);
+  padding: 12px 16px; border-radius: 12px;
+  background: var(--glass-hi); border: 1px solid var(--hair);
+}
+textarea { min-height: 120px; resize: vertical; }
+input::placeholder, textarea::placeholder { color: var(--fg3); }
+.submit { width: 100%; padding: 16px; font-size: 16px; }
+.formnote { font-size: 12px; color: var(--fg3); }
+.err { font-size: 13px; color: #B3261E; }
+.done { display: grid; gap: 16px; padding: 16px; border-radius: 16px; background: var(--glass-hi); }
+.done p { font-size: 14px; color: var(--fg2); }
+.done .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-weight: 600; }
+.done textarea { min-height: 160px; font-size: 14px; }
+
+footer { padding-block: 0 32px; font-size: 12px; color: var(--fg2); }
+footer .col { padding-left: max(24px, env(safe-area-inset-left, 0px)); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ic-tiktok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+    <symbol id="ic-youtube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3V9Z"/></symbol>
+    <symbol id="ic-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></symbol>
+    <symbol id="ic-tee" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><path d="M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3c0 1.7-1.8 3-4 3S8 4.7 8 3Z"/></symbol>
+  </defs>
+</svg>
+
+<canvas id="mesh" aria-hidden="true"></canvas>
+
+<!-- 開いた直後に見える部分 -->
+<div class="col first">
+  <header class="me">
+    <img class="av" src="assets/avatar.jpg" alt="人間スペシャルの写真" width="64" height="64">
+    <div>
+      <h1>人間スペシャル</h1>
+      <p>TikTok・YouTube・Instagramでショート動画を投稿しています。趣味は筋トレとポケモンバトル。</p>
+    </div>
+  </header>
+
+  <ul class="sns" id="sns-tiles" aria-label="SNS">
+    <li><a class="glass" data-sns="tiktok" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#ic-tiktok"/></svg><span><b>TikTok</b><small class="num" data-f="tiktok">—</small></span></a></li>
+    <li><a class="glass" data-sns="youtube" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#ic-youtube"/></svg><span><b>YouTube</b><small class="num" data-f="youtube">—</small></span></a></li>
+    <li><a class="glass" data-sns="instagram" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#ic-instagram"/></svg><span><b>Instagram</b><small class="num" data-f="instagram">—</small></span></a></li>
+  </ul>
+
+  <article class="glass item">
+    <picture class="photo"><source srcset="assets/ningen-t.webp" type="image/webp"><img src="assets/ningen-t.png" alt="人間T（白地に黒で「人間」と縦書きされたTシャツ）" width="96" height="96"></picture>
+    <div>
+      <p class="item-tag">BASEで販売中・限定<span class="num" data-stock="limit">1,000</span>枚</p>
+      <h2>人間T</h2>
+    </div>
+    <div class="item-foot">
+      <div class="stock-line">
+        <span>残り <strong class="num" data-stock="left">—</strong> 枚 <span class="sample" data-sample="s" hidden>仮</span></span>
+        <div class="bar" role="img" data-stock="bar-label"><span data-stock="bar"></span></div>
+      </div>
+      <a class="pill" data-shop target="_blank" rel="noopener">購入する</a>
+    </div>
+  </article>
+
+  <div class="glass ask">
+    <div>
+      <b>お仕事・コラボ・資料請求</b>
+      <small>企業・ブランドの方へ</small>
+    </div>
+    <a class="pill ghost" href="#contact">問い合わせる</a>
+  </div>
+
+  <a class="more" href="#stats">フォロワー数と在庫をくわしく見る ↓</a>
+</div>
+
+<!-- 下にスクロールすると見える部分 -->
+<main class="col details">
+  <section class="glass card" id="stats" aria-labelledby="h-stats">
+    <p class="eyebrow"><span id="h-stats">総フォロワー</span><span class="sample" data-sample="f" hidden>仮の数字</span></p>
+    <p class="big num"><span data-total>—</span><small>人</small></p>
+    <ul class="breakdown" id="breakdown"></ul>
+    <p class="asof"><span data-updated></span>時点</p>
+  </section>
+
+  <section class="glass card" id="stock" aria-labelledby="h-stock">
+    <p class="eyebrow"><span id="h-stock">人間T 在庫状況</span><span class="sample" data-sample="s" hidden>仮の数字</span></p>
+    <picture class="tee-hero"><source srcset="assets/ningen-t.webp" type="image/webp"><img src="assets/ningen-t.png" alt="人間T" width="800" height="733" loading="lazy"></picture>
+    <div class="stock-big">
+      <span class="big num" data-stock="left">—</span>
+      <span class="num" style="color:var(--fg2)">/ <span data-stock="limit">1,000</span>枚</span>
+    </div>
+    <div class="bar" role="img" data-stock="bar-label"><span data-stock="bar"></span></div>
+    <div class="stock-meta"><span>販売済み <span class="num" data-stock="sold">—</span>枚</span><span>限定<span class="num" data-stock="limit">1,000</span>枚・再販なし</span></div>
+    <a class="pill" data-shop target="_blank" rel="noopener" style="justify-self:start">BASEで購入する</a>
+  </section>
+
+  <section class="glass card" id="contact" aria-labelledby="h-contact">
+    <h2 id="h-contact">企業・ブランドの皆さまへ</h2>
+    <p class="desc">PR・タイアップ、コラボ、媒体資料のご請求など、お気軽にご相談ください。まだ内容が決まっていない段階でも大丈夫です。</p>
+
+    <form id="inq" novalidate>
+      <fieldset>
+        <legend>ご用件</legend>
+        <div class="kinds">
+          <input type="radio" name="kind" id="k1" value="PR・タイアップのご相談" checked><label for="k1">PR・タイアップ</label>
+          <input type="radio" name="kind" id="k2" value="コラボのご相談"><label for="k2">コラボ</label>
+          <input type="radio" name="kind" id="k3" value="媒体資料のご請求"><label for="k3">資料請求</label>
+          <input type="radio" name="kind" id="k4" value="その他のお問い合わせ"><label for="k4">その他</label>
+        </div>
+      </fieldset>
+      <div class="two">
+        <div class="field"><label class="l" for="f-company">会社名<span class="req">必須</span></label><input type="text" id="f-company" autocomplete="organization" required></div>
+        <div class="field"><label class="l" for="f-name">ご担当者名<span class="req">必須</span></label><input type="text" id="f-name" autocomplete="name" required></div>
+      </div>
+      <div class="field"><label class="l" for="f-email">メールアドレス<span class="req">必須</span></label><input type="email" id="f-email" autocomplete="email" inputmode="email" required></div>
+      <div class="two">
+        <div class="field"><label class="l" for="f-when">ご希望の時期<span class="req">任意</span></label><input type="text" id="f-when" placeholder="例：2月中旬の投稿"></div>
+        <div class="field"><label class="l" for="f-budget">ご予算<span class="req">任意</span></label><input type="text" id="f-budget" placeholder="例：未定・相談したい"></div>
+      </div>
+      <div class="field"><label class="l" for="f-body">ご相談内容<span class="req" id="body-req">必須</span></label><textarea id="f-body" placeholder="商品・サービスの概要や、お考えの内容をご記入ください"></textarea></div>
+      <p class="err" id="err" hidden></p>
+      <button class="pill submit" type="submit">送信する</button>
+      <p class="formnote">送信するとメールアプリが開き、入力内容が入った状態になります。</p>
+    </form>
+
+    <div class="done" id="done" hidden>
+      <p>メールアプリが開かない場合は、下の宛先に文面をコピーして送ってください。</p>
+      <div class="row"><span data-email></span><button class="pill ghost" type="button" id="copy-addr">宛先をコピー</button></div>
+      <textarea id="draft" readonly aria-label="送信する文面"></textarea>
+      <button class="pill ghost" type="button" id="copy-draft" style="justify-self:start">文面をコピー</button>
+    </div>
+  </section>
+</main>
+
+<footer><div class="col">© 2026 人間スペシャル</div></footer>
+
+<script>
+/* ここの数字とURLを書き換えるとページ全体に反映されます */
+var DATA = {
+  followersSample: false,             // フォロワー数が仮なら true
+  stockSample: false,                 // 在庫が仮の数字なら true
+  updated: "2026年12月1日",
+  email: "ningenwaanimal1@gmail.com",
+  shop: "https://kouseigoods.theshop.jp/items/71299047",
+  stock: { limit: 1000, sold: 222 },   // sold = 売れた枚数（残り = 1000 - sold）
+  // followers を null にすると「—」表示になり、合計から外れます
+  sns: [
+    { key: "tiktok",    name: "TikTok",    url: "https://www.tiktok.com/@ningenspecial",  followers: 942600 },
+    { key: "youtube",   name: "YouTube",   url: "https://www.youtube.com/@ningenspecial", followers: 296000 },
+    { key: "instagram", name: "Instagram", url: "https://www.instagram.com/ningenwaanimal/", followers: 19500 }
+  ]
+};
+
+(function () {
+  function man(n) {
+    if (typeof n !== "number") return "—";
+    if (n >= 10000) return (Math.round(n / 1000) / 10).toString().replace(/\.0$/, "") + "万";
+    return n.toLocaleString("ja-JP");
+  }
+  function all(sel) { return document.querySelectorAll(sel); }
+  function setText(sel, v) { all(sel).forEach(function (el) { el.textContent = v; }); }
+
+  // SNS
+  var total = DATA.sns.reduce(function (s, x) { return s + (typeof x.followers === "number" ? x.followers : 0); }, 0);
+  DATA.sns.forEach(function (s) {
+    all('[data-sns="' + s.key + '"]').forEach(function (a) { a.href = s.url; });
+    setText('[data-f="' + s.key + '"]', man(s.followers));
+  });
+  setText("[data-total]", man(total));
+  setText("[data-updated]", DATA.updated);
+  var list = document.getElementById("breakdown");
+  DATA.sns.filter(function (s) { return typeof s.followers === "number"; }).sort(function (a, b) { return b.followers - a.followers; }).forEach(function (s) {
+    var pct = total ? Math.round(s.followers / total * 100) : 0;
+    var li = document.createElement("li");
+    li.innerHTML =
+      '<svg class="i" aria-hidden="true"><use href="#ic-' + s.key + '"/></svg>' +
+      "<b>" + s.name + "</b>" +
+      '<span><span class="n num">' + man(s.followers) + '</span><span class="p num">' + pct + "%</span></span>" +
+      '<div class="bar" aria-hidden="true"><span style="width:' + (total ? s.followers / total * 100 : 0) + '%"></span></div>';
+    list.appendChild(li);
+  });
+
+  // Stock
+  var left = Math.max(0, DATA.stock.limit - DATA.stock.sold);
+  setText('[data-stock="left"]', left.toLocaleString("ja-JP"));
+  setText('[data-stock="sold"]', DATA.stock.sold.toLocaleString("ja-JP"));
+  setText('[data-stock="limit"]', DATA.stock.limit.toLocaleString("ja-JP"));
+  all('[data-stock="bar"]').forEach(function (b) { b.style.width = (left / DATA.stock.limit * 100) + "%"; });
+  all('[data-stock="bar-label"]').forEach(function (b) { b.setAttribute("aria-label", "残り" + left + "枚／" + DATA.stock.limit + "枚"); });
+  all("[data-shop]").forEach(function (a) { a.href = DATA.shop; });
+  all('[data-sample="f"]').forEach(function (el) { el.hidden = !DATA.followersSample; });
+  all('[data-sample="s"]').forEach(function (el) { el.hidden = !DATA.stockSample; });
+
+  // Inquiry form
+  setText("[data-email]", DATA.email);
+  var form = document.getElementById("inq");
+  var err = document.getElementById("err");
+  var bodyReq = document.getElementById("body-req");
+  function kind() { return form.querySelector('input[name="kind"]:checked').value; }
+  form.addEventListener("change", function () {
+    bodyReq.textContent = kind() === "媒体資料のご請求" ? "任意" : "必須";
+  });
+  function v(id) { return document.getElementById(id).value.trim(); }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var missing = [];
+    if (!v("f-company")) missing.push("会社名");
+    if (!v("f-name")) missing.push("ご担当者名");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("f-email"))) missing.push("メールアドレス");
+    if (kind() !== "媒体資料のご請求" && !v("f-body")) missing.push("ご相談内容");
+    if (missing.length) {
+      err.textContent = missing.join("、") + "を入力してください。";
+      err.hidden = false; return;
+    }
+    err.hidden = true;
+    var subject = "【" + kind() + "】" + v("f-company") + " " + v("f-name") + "様";
+    var body = [
+      "ご用件：" + kind(),
+      "会社名：" + v("f-company"),
+      "ご担当者名：" + v("f-name"),
+      "メールアドレス：" + v("f-email"),
+      "ご希望の時期：" + (v("f-when") || "未記入"),
+      "ご予算：" + (v("f-budget") || "未記入"),
+      "",
+      "ご相談内容：",
+      v("f-body") || "（なし）"
+    ].join("\n");
+    document.getElementById("draft").value = "件名：" + subject + "\n\n" + body;
+    document.getElementById("done").hidden = false;
+    location.href = "mailto:" + DATA.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  });
+
+  function copy(btn, text, target) {
+    var label = btn.textContent;
+    function back() { setTimeout(function () { btn.textContent = label; }, 2000); }
+    function fallback() {
+      if (target && target.select) { target.focus(); target.select(); }
+      btn.textContent = "選択しました"; back();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { btn.textContent = "コピーしました"; back(); }, fallback);
+    } else { fallback(); }
+  }
+  document.getElementById("copy-addr").addEventListener("click", function () { copy(this, DATA.email); });
+  document.getElementById("copy-draft").addEventListener("click", function () {
+    var d = document.getElementById("draft"); copy(this, d.value, d);
+  });
+
+  // Slow pale background
+  var c = document.getElementById("mesh");
+  var ctx = c.getContext && c.getContext("2d");
+  if (!ctx) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var w = 0, h = 0, raf = 0;
+  var blobs = [
+    { c: "176,200,226", a: 0.9, r: 0.75, px: 0.10, py: 0.10, sx: 0.19, sy: 0.13, o: 0.0 },
+    { c: "232,214,190", a: 0.9, r: 0.65, px: 0.95, py: 0.35, sx: 0.13, sy: 0.17, o: 1.7 },
+    { c: "206,210,220", a: 0.9, r: 0.80, px: 0.25, py: 0.80, sx: 0.11, sy: 0.21, o: 3.1 },
+    { c: "255,255,255", a: 0.8, r: 0.55, px: 0.75, py: 0.95, sx: 0.17, sy: 0.11, o: 4.6 }
+  ];
+  function size() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = c.clientWidth; h = c.clientHeight;
+    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function draw(t) {
+    var s = t / 1000;
+    ctx.fillStyle = "#E6E8EC"; ctx.fillRect(0, 0, w, h);
+    var R0 = Math.max(w, h);
+    blobs.forEach(function (b) {
+      var cx = w * (b.px + 0.15 * Math.sin(s * b.sx + b.o));
+      var cy = h * (b.py + 0.10 * Math.cos(s * b.sy + b.o));
+      var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R0 * b.r);
+      g.addColorStop(0, "rgba(" + b.c + "," + b.a + ")");
+      g.addColorStop(1, "rgba(" + b.c + ",0)");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    });
+  }
+  function loop(t) { draw(t); raf = requestAnimationFrame(loop); }
+  function start() { cancelAnimationFrame(raf); if (reduce) draw(0); else raf = requestAnimationFrame(loop); }
+  size(); start();
+  window.addEventListener("resize", function () { size(); if (reduce) draw(0); });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) cancelAnimationFrame(raf); else start(); });
+})();
+</script>
+</body>
+</html>
