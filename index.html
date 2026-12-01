@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>人間スペシャル</title>
 <meta name="description" content="人間スペシャルのSNS・人間T（限定1,000枚）・お仕事やコラボのご依頼はこちら。">
-<meta name="theme-color" content="#E6E8EC" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E0F12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#E3E6EB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0D11" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="assets/avatar.jpg">
 <link rel="apple-touch-icon" href="assets/avatar.jpg">
@@ -20,7 +20,7 @@
 <style>
 /* Layout: first screen = compact summary (profile, SNS tiles, 人間T, inquiry); below = followers, stock, inquiry form. Frosted cards over a slow pale background; 8px spacing grid. */
 :root {
-  --bg: #E6E8EC;
+  --bg: #E3E6EB;
   --fg: #1C1C1E;
   --fg2: #5B5E66;
   --fg3: #8A8D94;
@@ -635,14 +635,14 @@ var DATA = /*DATA*/{
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var w = 0, h = 0, raf = 0;
   var shape = [
-    { r: 0.75, px: 0.10, py: 0.10, sx: 0.19, sy: 0.13, o: 0.0 },
-    { r: 0.65, px: 0.95, py: 0.35, sx: 0.13, sy: 0.17, o: 1.7 },
-    { r: 0.80, px: 0.25, py: 0.80, sx: 0.11, sy: 0.21, o: 3.1 },
-    { r: 0.55, px: 0.75, py: 0.95, sx: 0.17, sy: 0.11, o: 4.6 }
+    { r: 0.55, px: 0.20, py: 0.20, sx: 0.42, sy: 0.31, o: 0.0 },
+    { r: 0.50, px: 0.85, py: 0.40, sx: 0.29, sy: 0.38, o: 1.7 },
+    { r: 0.60, px: 0.30, py: 0.75, sx: 0.24, sy: 0.45, o: 3.1 },
+    { r: 0.45, px: 0.70, py: 0.90, sx: 0.36, sy: 0.27, o: 4.6 }
   ];
   var PAL = {
-    light: { bg: "#E6E8EC", c: [["176,200,226", .9], ["232,214,190", .9], ["206,210,220", .9], ["255,255,255", .8]] },
-    dark:  { bg: "#0E0F12", c: [["34,50,80", .9], ["72,56,42", .7], ["40,42,50", .9], ["86,92,108", .45]] }
+    light: { bg: "#E3E6EB", c: [["150,186,232", .95], ["244,200,160", .9], ["176,214,204", .85], ["255,255,255", .9]] },
+    dark:  { bg: "#0C0D11", c: [["32,66,124", .95], ["104,68,38", .75], ["28,78,74", .7], ["90,98,120", .5]] }
   };
   var mql = window.matchMedia("(prefers-color-scheme: dark)");
   function pal() {
@@ -665,9 +665,10 @@ var DATA = /*DATA*/{
     var R0 = Math.max(w, h);
     shape.forEach(function (b, i) {
       var col = P.c[i][0], al = P.c[i][1];
-      var cx = w * (b.px + 0.15 * Math.sin(s * b.sx + b.o));
-      var cy = h * (b.py + 0.10 * Math.cos(s * b.sy + b.o));
-      var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R0 * b.r);
+      var cx = w * (b.px + 0.32 * Math.sin(s * b.sx + b.o));
+      var cy = h * (b.py + 0.22 * Math.cos(s * b.sy + b.o));
+      var rr = R0 * b.r * (1 + 0.12 * Math.sin(s * 0.5 + b.o * 2));
+      var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rr);
       g.addColorStop(0, "rgba(" + col + "," + al + ")");
       g.addColorStop(1, "rgba(" + col + ",0)");
       ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
