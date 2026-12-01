@@ -105,8 +105,31 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .breakdown span.n { font-weight: 600; }
 .breakdown span.p { color: var(--fg3); font-size: 13px; margin-left: 8px; }
 
-.stock-big { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-.stock-meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--fg2); }
+.ring-wrap { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 24px; align-items: center; }
+.ring-box { position: relative; width: 128px; height: 128px; }
+.ring { display: block; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 12; }
+.ring .track { stroke: rgba(28, 28, 30, .08); }
+.ring .val { stroke: var(--ink); stroke-linecap: round; stroke-dasharray: 376.99; transition: stroke-dashoffset 1.8s cubic-bezier(.16, 1, .3, 1); }
+.ring-c { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; line-height: 1.2; }
+.ring-c b { font-size: 24px; font-weight: 700; }
+.ring-c small { font-size: 12px; color: var(--fg2); }
+.ring-note { margin-top: 8px; font-size: 13px; color: var(--fg2); }
+
+/* ---------- Motion ---------- */
+.bar > span { transform-origin: left center; transition: transform 1.4s cubic-bezier(.16, 1, .3, 1); }
+.bar.pending > span { transform: scaleX(0); }
+.reveal { transition: opacity 1s cubic-bezier(.2, .8, .2, 1), transform 1s cubic-bezier(.2, .8, .2, 1); }
+.reveal-pending { opacity: 0; transform: translateY(48px) scale(.97); }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.first > * { animation: rise .8s cubic-bezier(.2, .8, .2, 1) backwards; }
+.first > :nth-child(2) { animation-delay: .06s; }
+.first > :nth-child(3) { animation-delay: .12s; }
+.first > :nth-child(4) { animation-delay: .18s; }
+.first > :nth-child(5) { animation-delay: .24s; }
+.sns a:active { transform: scale(.97); }
+.pill { transition: opacity .2s, transform .2s; }
+.pill:active { transform: scale(.96); }
 
 .card h2 { font-size: 24px; line-height: 1.3; font-weight: 700; }
 .card .desc { color: var(--fg2); font-size: 15px; }
@@ -141,7 +164,7 @@ footer .col { padding-left: max(24px, env(safe-area-inset-left, 0px)); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  * { transition: none !important; }
+  * { transition: none !important; animation: none !important; }
 }
 </style>
 
@@ -210,12 +233,16 @@ footer .col { padding-left: max(24px, env(safe-area-inset-left, 0px)); }
   <section class="glass card" id="stock" aria-labelledby="h-stock">
     <p class="eyebrow"><span id="h-stock">人間T 在庫状況</span><span class="sample" data-sample="s" hidden>仮の数字</span></p>
     <picture class="tee-hero"><source srcset="assets/ningen-t.webp" type="image/webp"><img src="assets/ningen-t.png" alt="人間T" width="800" height="733" loading="lazy"></picture>
-    <div class="stock-big">
-      <span class="big num" data-stock="left">—</span>
-      <span class="num" style="color:var(--fg2)">/ <span data-stock="limit">1,000</span>枚</span>
+    <div class="ring-wrap">
+      <div class="ring-box" role="img" data-stock="bar-label">
+        <svg class="ring" viewBox="0 0 140 140" aria-hidden="true"><circle class="track" cx="70" cy="70" r="60"/><circle class="val" data-ring cx="70" cy="70" r="60"/></svg>
+        <div class="ring-c" aria-hidden="true"><b class="num" data-stock="pct">—</b><small>残り</small></div>
+      </div>
+      <div>
+        <p class="big num"><span data-stock="left">—</span><small>枚</small></p>
+        <p class="ring-note">限定<span class="num" data-stock="limit">1,000</span>枚のうち<br>販売済み <span class="num" data-stock="sold">—</span>枚</p>
+      </div>
     </div>
-    <div class="bar" role="img" data-stock="bar-label"><span data-stock="bar"></span></div>
-    <div class="stock-meta"><span>販売済み <span class="num" data-stock="sold">—</span>枚</span><span>限定<span class="num" data-stock="limit">1,000</span>枚・再販なし</span></div>
     <a class="pill" data-shop target="_blank" rel="noopener" style="justify-self:start">BASEで購入する</a>
   </section>
 
@@ -279,42 +306,113 @@ var DATA = {
 (function () {
   function man(n) {
     if (typeof n !== "number") return "—";
-    if (n >= 10000) return (Math.round(n / 1000) / 10).toString().replace(/\.0$/, "") + "万";
-    return n.toLocaleString("ja-JP");
+    if (n >= 100000) return (Math.round(n / 1000) / 10).toString().replace(/\.0$/, "") + "万";
+    if (n >= 10000) return (Math.round(n / 100) / 100).toString() + "万";
+    return Math.round(n).toLocaleString("ja-JP");
   }
+  var F = {
+    man: man,
+    int: function (n) { return Math.round(n).toLocaleString("ja-JP"); },
+    pct: function (n) { return Math.round(n) + "%"; }
+  };
   function all(sel) { return document.querySelectorAll(sel); }
   function setText(sel, v) { all(sel).forEach(function (el) { el.textContent = v; }); }
+  // 数字を表示し、カウントアップ用に最終値を覚えておく
+  function setNum(sel, value, fmt) {
+    all(sel).forEach(function (el) {
+      if (typeof value !== "number") { el.textContent = "—"; return; }
+      el.dataset.to = value; el.dataset.fmt = fmt; el.textContent = F[fmt](value);
+    });
+  }
 
   // SNS
   var total = DATA.sns.reduce(function (s, x) { return s + (typeof x.followers === "number" ? x.followers : 0); }, 0);
   DATA.sns.forEach(function (s) {
     all('[data-sns="' + s.key + '"]').forEach(function (a) { a.href = s.url; });
-    setText('[data-f="' + s.key + '"]', man(s.followers));
+    setNum('[data-f="' + s.key + '"]', s.followers, "man");
   });
-  setText("[data-total]", man(total));
+  setNum("[data-total]", total, "man");
   setText("[data-updated]", DATA.updated);
   var list = document.getElementById("breakdown");
   DATA.sns.filter(function (s) { return typeof s.followers === "number"; }).sort(function (a, b) { return b.followers - a.followers; }).forEach(function (s) {
-    var pct = total ? Math.round(s.followers / total * 100) : 0;
+    var share = total ? s.followers / total * 100 : 0;
     var li = document.createElement("li");
     li.innerHTML =
       '<svg class="i" aria-hidden="true"><use href="#ic-' + s.key + '"/></svg>' +
       "<b>" + s.name + "</b>" +
-      '<span><span class="n num">' + man(s.followers) + '</span><span class="p num">' + pct + "%</span></span>" +
-      '<div class="bar" aria-hidden="true"><span style="width:' + (total ? s.followers / total * 100 : 0) + '%"></span></div>';
+      '<span><span class="n num" data-k="' + s.key + '"></span><span class="p num" data-kp="' + s.key + '"></span></span>' +
+      '<div class="bar" aria-hidden="true"><span style="width:' + share + '%"></span></div>';
     list.appendChild(li);
+    setNum('[data-k="' + s.key + '"]', s.followers, "man");
+    setNum('[data-kp="' + s.key + '"]', Math.round(share), "pct");
   });
 
   // Stock
   var left = Math.max(0, DATA.stock.limit - DATA.stock.sold);
-  setText('[data-stock="left"]', left.toLocaleString("ja-JP"));
-  setText('[data-stock="sold"]', DATA.stock.sold.toLocaleString("ja-JP"));
+  var leftPct = DATA.stock.limit ? left / DATA.stock.limit * 100 : 0;
+  setNum('[data-stock="left"]', left, "int");
+  setNum('[data-stock="sold"]', DATA.stock.sold, "int");
+  setNum('[data-stock="pct"]', Math.round(leftPct), "pct");
   setText('[data-stock="limit"]', DATA.stock.limit.toLocaleString("ja-JP"));
-  all('[data-stock="bar"]').forEach(function (b) { b.style.width = (left / DATA.stock.limit * 100) + "%"; });
+  all('[data-stock="bar"]').forEach(function (b) { b.style.width = leftPct + "%"; });
+  var RING = 376.99;
+  all("[data-ring]").forEach(function (r) { r.dataset.off = RING * (1 - leftPct / 100); r.style.strokeDashoffset = r.dataset.off; });
   all('[data-stock="bar-label"]').forEach(function (b) { b.setAttribute("aria-label", "残り" + left + "枚／" + DATA.stock.limit + "枚"); });
   all("[data-shop]").forEach(function (a) { a.href = DATA.shop; });
   all('[data-sample="f"]').forEach(function (el) { el.hidden = !DATA.followersSample; });
   all('[data-sample="s"]').forEach(function (el) { el.hidden = !DATA.stockSample; });
+
+  // Motion: 数字のカウントアップ・バーとリングの伸び・カードの出現
+  (function () {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) return;
+    function count(el) {
+      var to = +el.dataset.to, f = F[el.dataset.fmt], t0 = 0, dur = 1600;
+      function step(t) {
+        if (!t0) t0 = t;
+        var p = Math.min(1, (t - t0) / dur);
+        var e = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
+        el.textContent = f(to * e);
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    function instantly(els, fn) {
+      els.forEach(function (el) { el.style.transition = "none"; fn(el); });
+      if (els.length) void els[0].getBoundingClientRect();
+      els.forEach(function (el) { el.style.transition = ""; });
+    }
+    function prep(scope) {
+      scope.querySelectorAll("[data-to]").forEach(function (el) { el.textContent = F[el.dataset.fmt](0); });
+      instantly(Array.prototype.slice.call(scope.querySelectorAll(".bar > span")), function (sp) { sp.parentNode.classList.add("pending"); });
+      instantly(Array.prototype.slice.call(scope.querySelectorAll("[data-ring]")), function (r) { r.style.strokeDashoffset = RING; });
+    }
+    function play(scope) {
+      scope.classList.remove("reveal-pending");
+      scope.querySelectorAll("[data-to]").forEach(count);
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          scope.querySelectorAll(".bar.pending").forEach(function (b) { b.classList.remove("pending"); });
+          scope.querySelectorAll("[data-ring]").forEach(function (r) { r.style.strokeDashoffset = r.dataset.off; });
+        });
+      });
+    }
+    var first = document.querySelector(".first");
+    prep(first);
+    setTimeout(function () { play(first); }, 300);
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { io.unobserve(en.target); play(en.target); }
+      });
+    }, { threshold: 0, rootMargin: "0px 0px -15% 0px" });
+    document.querySelectorAll(".card").forEach(function (c) {
+      prep(c);
+      c.classList.add("reveal");
+      if (c.getBoundingClientRect().top < window.innerHeight) { play(c); }
+      else { c.classList.add("reveal-pending"); io.observe(c); }
+    });
+  })();
 
   // Inquiry form
   setText("[data-email]", DATA.email);
