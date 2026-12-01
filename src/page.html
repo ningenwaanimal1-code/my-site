@@ -306,7 +306,7 @@ footer .col { display: grid; gap: 16px; }
     </div>
 
     <div class="done" id="done" hidden>
-      <p>うまく送信できませんでした。お手数ですが、メールアプリで送るか、下の宛先に文面をコピーして送ってください。</p>
+      <p>うまく送信できませんでした。お手数ですが、メールアプリで送るか、下の宛先に文面をコピーして送ってください。<br><small id="why"></small></p>
       <a class="pill" id="mailto" style="justify-self:start">メールアプリで送る</a>
       <div class="row"><span data-email></span><button class="pill ghost" type="button" id="copy-addr">宛先をコピー</button></div>
       <textarea id="draft" readonly aria-label="送信する文面"></textarea>
@@ -335,6 +335,7 @@ var DATA = /*DATA*/{
   "updated": "2026-12-01",
   "email": "ningenwaanimal1@gmail.com",
   "form": "https://formsubmit.co/ajax/d197aeda561422ead84ed116d9e2c1cb",
+  "web3formsKey": "",
   "gaId": "",
   "shop": "https://kouseigoods.theshop.jp/items/71299047",
   "stock": {
@@ -546,7 +547,8 @@ var DATA = /*DATA*/{
       v("f-body") || "（なし）"
     ].join("\n");
     var btn = form.querySelector(".submit");
-    function fallback() {
+    function fallback(reason) {
+      document.getElementById("why").textContent = reason ? "（理由：" + reason + "）" : "";
       document.getElementById("draft").value = "件名：" + subject + "\n\n" + body;
       document.getElementById("mailto").href = "mailto:" + DATA.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
       document.getElementById("done").hidden = false;
@@ -559,23 +561,36 @@ var DATA = /*DATA*/{
       track("form_submit", { kind: kind() });
     }
     if (v("f-hp")) { sent(); return; }  // ボット対策
-    if (!DATA.form || !window.fetch) { fallback(); return; }
+    if (!window.fetch || !(DATA.web3formsKey || DATA.form)) { fallback("送信の設定がありません"); return; }
     btn.disabled = true; btn.textContent = "送信中…";
     // 返事が来ないまま待ち続けないよう、15秒で打ち切ってメールでの送り方を出す
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
-    fetch(DATA.form, {
+    var fields = {
+      "ご用件": kind(), "会社名": v("f-company"), "ご担当者名": v("f-name"), email: mail,
+      "ご希望の時期": v("f-when") || "未記入", "ご予算": v("f-budget") || "未記入", "ご相談内容": v("f-body") || "（なし）"
+    };
+    var url, payload;
+    if (DATA.web3formsKey) {
+      url = "https://api.web3forms.com/submit";
+      payload = Object.assign({ access_key: DATA.web3formsKey, subject: subject, from_name: v("f-company") + " " + v("f-name") }, fields);
+    } else {
+      url = DATA.form;
+      payload = Object.assign({ _subject: subject, _template: "table", _captcha: "false" }, fields);
+    }
+    fetch(url, {
       method: "POST",
       signal: ctrl ? ctrl.signal : undefined,
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({
-        _subject: subject, _template: "table", _captcha: "false",
-        "ご用件": kind(), "会社名": v("f-company"), "ご担当者名": v("f-name"), email: mail,
-        "ご希望の時期": v("f-when") || "未記入", "ご予算": v("f-budget") || "未記入", "ご相談内容": v("f-body") || "（なし）"
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+        return r.text().then(function (t) {
+          var j = {}; try { j = JSON.parse(t); } catch (e) {}
+          if (!r.ok || !(j.success === true || j.success === "true")) throw new Error("HTTP " + r.status + (j.message ? " " + j.message : ""));
+          sent();
+        });
       })
-    }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
-      .then(function (j) { if (String(j.success) !== "true") throw j; sent(); })
-      .catch(fallback)
+      .catch(function (e) { fallback(e && e.name === "AbortError" ? "時間切れ（15秒）" : String(e && e.message || e)); })
       .then(function () { clearTimeout(timer); btn.disabled = false; btn.textContent = "送信する"; });
   });
 
