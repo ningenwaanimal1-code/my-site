@@ -579,8 +579,12 @@ var DATA = /*DATA*/{
     if (v("f-hp")) { sent(); return; }  // ボット対策
     if (!DATA.form || !window.fetch) { fallback(); return; }
     btn.disabled = true; btn.textContent = "送信中…";
+    // 返事が来ないまま待ち続けないよう、15秒で打ち切ってメールでの送り方を出す
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
     fetch(DATA.form, {
       method: "POST",
+      signal: ctrl ? ctrl.signal : undefined,
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({
         _subject: subject, _template: "table", _captcha: "false",
@@ -590,7 +594,7 @@ var DATA = /*DATA*/{
     }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
       .then(function (j) { if (String(j.success) !== "true") throw j; sent(); })
       .catch(fallback)
-      .then(function () { btn.disabled = false; btn.textContent = "送信する"; });
+      .then(function () { clearTimeout(timer); btn.disabled = false; btn.textContent = "送信する"; });
   });
 
   function copy(btn, text, target) {
