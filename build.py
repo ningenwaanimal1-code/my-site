@@ -1,4 +1,5 @@
 """src/page.html から公開用の index.html を作る。使い方: python3 build.py"""
+import json, re
 from pathlib import Path
 
 SITE = "https://ningenwaanimal1-code.github.io/my-site/"
@@ -6,7 +7,15 @@ TITLE = "人間スペシャル"
 DESC = "人間スペシャルのSNS・人間T（限定1,000枚）・お仕事やコラボのご依頼はこちら。"
 
 root = Path(__file__).parent
-src = (root / "src" / "page.html").read_text(encoding="utf-8")
+data = json.loads((root / "data.json").read_text(encoding="utf-8"))
+
+# data.json の中身を src/page.html の /*DATA*/…/*END*/ に埋め込む（プレビューも同じ数字になる）
+src_path = root / "src" / "page.html"
+src = src_path.read_text(encoding="utf-8")
+blob = json.dumps(data, ensure_ascii=False, indent=2).replace("</", "<\\/")
+src, n = re.subn(r"/\*DATA\*/.*?/\*END\*/", lambda m: "/*DATA*/" + blob + "/*END*/", src, flags=re.S)
+assert n == 1, "src/page.html に /*DATA*/ が見つかりません"
+src_path.write_text(src, encoding="utf-8")
 
 # <title> と claude 用の meta は head 側で書き直すので外す
 lines = [l for l in src.splitlines() if not l.startswith("<title>") and "claude:viewport-fit-sides" not in l]
@@ -23,7 +32,9 @@ page = f"""<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{TITLE}</title>
 <meta name="description" content="{DESC}">
-<meta name="theme-color" content="#E6E8EC">
+<meta name="theme-color" content="#E6E8EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0F12" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="assets/avatar.jpg">
 <link rel="apple-touch-icon" href="assets/avatar.jpg">
 <meta property="og:type" content="website">

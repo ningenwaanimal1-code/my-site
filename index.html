@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>人間スペシャル</title>
 <meta name="description" content="人間スペシャルのSNS・人間T（限定1,000枚）・お仕事やコラボのご依頼はこちら。">
-<meta name="theme-color" content="#E6E8EC">
+<meta name="theme-color" content="#E6E8EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0F12" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="assets/avatar.jpg">
 <link rel="apple-touch-icon" href="assets/avatar.jpg">
 <meta property="og:type" content="website">
@@ -28,8 +30,25 @@
   --hair: rgba(28, 28, 30, .08);
   --ink: #1C1C1E;
   --on-ink: #FFFFFF;
+  --track: rgba(28, 28, 30, .08);
+  --err: #B3261E;
+  --shadow: rgba(40, 48, 64, .06);
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", system-ui, sans-serif;
   color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E0F12; --fg: #F5F5F7; --fg2: #A1A1A6; --fg3: #6E6E73;
+    --glass: rgba(30, 32, 38, .55); --glass-hi: rgba(48, 50, 58, .7); --edge: rgba(255, 255, 255, .08); --hair: rgba(255, 255, 255, .1);
+    --ink: #F5F5F7; --on-ink: #111113; --track: rgba(255, 255, 255, .12); --err: #FF8A80; --shadow: rgba(0, 0, 0, .3);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E0F12; --fg: #F5F5F7; --fg2: #A1A1A6; --fg3: #6E6E73;
+  --glass: rgba(30, 32, 38, .55); --glass-hi: rgba(48, 50, 58, .7); --edge: rgba(255, 255, 255, .08); --hair: rgba(255, 255, 255, .1);
+  --ink: #F5F5F7; --on-ink: #111113; --track: rgba(255, 255, 255, .12); --err: #FF8A80; --shadow: rgba(0, 0, 0, .3);
+  color-scheme: dark;
 }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -57,7 +76,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4);
   border: 1px solid var(--edge);
   border-radius: 24px;
-  box-shadow: 0 8px 32px rgba(40, 48, 64, .06);
+  box-shadow: 0 8px 32px var(--shadow);
 }
 .pill {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -69,8 +88,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .pill:hover { opacity: .85; }
 .pill.ghost { background: var(--glass-hi); color: var(--ink); border: 1px solid var(--hair); }
 .i { width: 24px; height: 24px; flex: none; }
-.sample { display: inline-block; padding: 0 8px; border-radius: 999px; background: rgba(28,28,30,.08); color: var(--fg2); font-size: 11px; font-weight: 600; line-height: 20px; vertical-align: middle; }
-.bar { height: 6px; border-radius: 999px; background: rgba(28, 28, 30, .08); overflow: hidden; }
+.sample { display: inline-block; padding: 0 8px; border-radius: 999px; background: var(--track); color: var(--fg2); font-size: 11px; font-weight: 600; line-height: 20px; vertical-align: middle; }
+.bar { height: 6px; border-radius: 999px; background: var(--track); overflow: hidden; }
 .bar > span { display: block; height: 100%; border-radius: inherit; background: var(--ink); }
 
 /* ---------- First screen ---------- */
@@ -124,7 +143,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .ring-box { position: relative; width: 128px; height: 128px; }
 .ring { display: block; width: 100%; height: 100%; transform: rotate(-90deg); }
 .ring circle { fill: none; stroke-width: 12; }
-.ring .track { stroke: rgba(28, 28, 30, .08); }
+.ring .track { stroke: var(--track); }
 .ring .val { stroke: var(--ink); stroke-linecap: round; stroke-dasharray: 376.99; transition: stroke-dashoffset 1.8s cubic-bezier(.16, 1, .3, 1); }
 .ring-c { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; line-height: 1.2; }
 .ring-c b { font-size: 24px; font-weight: 700; }
@@ -168,14 +187,21 @@ textarea { min-height: 120px; resize: vertical; }
 input::placeholder, textarea::placeholder { color: var(--fg3); }
 .submit { width: 100%; padding: 16px; font-size: 16px; }
 .formnote { font-size: 12px; color: var(--fg3); }
-.err { font-size: 13px; color: #B3261E; }
+.err { font-size: 13px; color: var(--err); }
+.submit:disabled { opacity: .6; cursor: default; }
+.formnote a { text-decoration: underline; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .done { display: grid; gap: 16px; padding: 16px; border-radius: 16px; background: var(--glass-hi); }
 .done p { font-size: 14px; color: var(--fg2); }
 .done .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-weight: 600; }
 .done textarea { min-height: 160px; font-size: 14px; }
 
 footer { padding-block: 0 32px; font-size: 12px; color: var(--fg2); }
-footer .col { padding-left: max(24px, env(safe-area-inset-left, 0px)); }
+footer .col { display: grid; gap: 16px; }
+.about { padding: 16px 24px; border-radius: 16px; scroll-margin-top: 16px; }
+.about summary { cursor: pointer; font-weight: 600; color: var(--fg); }
+.about div { display: grid; gap: 8px; margin-top: 8px; line-height: 1.7; }
+.copyright { padding: 0 24px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -288,11 +314,18 @@ footer .col { padding-left: max(24px, env(safe-area-inset-left, 0px)); }
       <div class="field"><label class="l" for="f-body">ご相談内容<span class="req" id="body-req">必須</span></label><textarea id="f-body" placeholder="商品・サービスの概要や、お考えの内容をご記入ください"></textarea></div>
       <p class="err" id="err" hidden></p>
       <button class="pill submit" type="submit">送信する</button>
-      <p class="formnote">送信するとメールアプリが開き、入力内容が入った状態になります。</p>
+      <div class="hp" aria-hidden="true"><label for="f-hp">この欄は空のままにしてください</label><input type="text" id="f-hp" tabindex="-1" autocomplete="off"></div>
+      <p class="formnote">ご入力いただいた情報は、ご返信のためだけに使います。くわしくは<a href="#about" data-open-about>このサイトについて</a>をご覧ください。</p>
     </form>
 
+    <div class="done" id="sent" hidden>
+      <b>送信しました</b>
+      <p>お問い合わせありがとうございます。内容を確認して、ご入力いただいたメールアドレスにご連絡します。</p>
+    </div>
+
     <div class="done" id="done" hidden>
-      <p>メールアプリが開かない場合は、下の宛先に文面をコピーして送ってください。</p>
+      <p>うまく送信できませんでした。お手数ですが、メールアプリで送るか、下の宛先に文面をコピーして送ってください。</p>
+      <a class="pill" id="mailto" style="justify-self:start">メールアプリで送る</a>
       <div class="row"><span data-email></span><button class="pill ghost" type="button" id="copy-addr">宛先をコピー</button></div>
       <textarea id="draft" readonly aria-label="送信する文面"></textarea>
       <button class="pill ghost" type="button" id="copy-draft" style="justify-self:start">文面をコピー</button>
@@ -300,24 +333,56 @@ footer .col { padding-left: max(24px, env(safe-area-inset-left, 0px)); }
   </section>
 </main>
 
-<footer><div class="col">© 2026 人間スペシャル</div></footer>
+<footer>
+  <div class="col">
+    <details class="glass about" id="about">
+      <summary>このサイトについて</summary>
+      <div>
+        <p>お問い合わせフォームでいただいた会社名・お名前・メールアドレスなどの情報は、ご返信のためだけに使い、それ以外の目的には使いません。送信内容は、フォーム送信サービス「FormSubmit」を通じてメールで届きます。</p>
+        <p data-ga-note hidden>このサイトでは、どのくらい見られているかを知るために Google アナリティクスを使っています。Cookie を使って、見られたページや押されたボタンなどの情報を集めますが、お名前やメールアドレスなど個人を特定する情報は集めません。</p>
+        <p>フォロワー数と在庫の数は、表示している日付の時点のものです。</p>
+      </div>
+    </details>
+    <p class="copyright">© 2026 人間スペシャル</p>
+  </div>
+</footer>
 
 <script>
-/* ここの数字とURLを書き換えるとページ全体に反映されます */
-var DATA = {
-  followersSample: false,             // フォロワー数が仮なら true
-  stockSample: false,                 // 在庫が仮の数字なら true
-  updated: "2026年12月1日",
-  email: "ningenwaanimal1@gmail.com",
-  shop: "https://kouseigoods.theshop.jp/items/71299047",
-  stock: { limit: 1000, sold: 222 },   // sold = 売れた枚数（残り = 1000 - sold）
-  // followers を null にすると「—」表示になり、合計から外れます
-  sns: [
-    { key: "tiktok",    name: "TikTok",    url: "https://www.tiktok.com/@ningenspecial",  followers: 942600 },
-    { key: "youtube",   name: "YouTube",   url: "https://www.youtube.com/@ningenspecial", followers: 296000 },
-    { key: "instagram", name: "Instagram", url: "https://www.instagram.com/ningenwaanimal/", followers: 19500 }
+/* 数字やURLは data.json で管理しています（build.py がここに埋め込みます） */
+var DATA = /*DATA*/{
+  "updated": "2026-12-01",
+  "email": "ningenwaanimal1@gmail.com",
+  "form": "https://formsubmit.co/ajax/ningenwaanimal1@gmail.com",
+  "gaId": "",
+  "shop": "https://kouseigoods.theshop.jp/items/71299047",
+  "stock": {
+    "limit": 1000,
+    "sold": 222
+  },
+  "stockSample": false,
+  "followersSample": false,
+  "sns": [
+    {
+      "key": "tiktok",
+      "name": "TikTok",
+      "url": "https://www.tiktok.com/@ningenspecial",
+      "followers": 942600
+    },
+    {
+      "key": "youtube",
+      "name": "YouTube",
+      "url": "https://www.youtube.com/@ningenspecial",
+      "followers": 296000,
+      "channelId": "UCdf6gKOERo5VycO3A_eWSnQ"
+    },
+    {
+      "key": "instagram",
+      "name": "Instagram",
+      "url": "https://www.instagram.com/ningenwaanimal/",
+      "followers": 19500
+    }
   ]
-};
+}/*END*/;
 
 (function () {
   function man(n) {
@@ -332,6 +397,20 @@ var DATA = {
     pct: function (n) { return Math.round(n) + "%"; }
   };
   function all(sel) { return document.querySelectorAll(sel); }
+  function jdate(iso) { var p = String(iso).split("-"); return p.length === 3 ? p[0] + "年" + (+p[1]) + "月" + (+p[2]) + "日" : iso; }
+
+  // Analytics（data.json の gaId を入れると有効になります）
+  function track(name, params) { if (typeof window.gtag === "function") window.gtag("event", name, params || {}); }
+  if (DATA.gaId) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", DATA.gaId);
+    var gs = document.createElement("script");
+    gs.async = true; gs.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(DATA.gaId);
+    document.head.appendChild(gs);
+    all("[data-ga-note]").forEach(function (el) { el.hidden = false; });
+  }
   function setText(sel, v) { all(sel).forEach(function (el) { el.textContent = v; }); }
   // 数字を表示し、カウントアップ用に最終値を覚えておく
   function setNum(sel, value, fmt) {
@@ -344,11 +423,14 @@ var DATA = {
   // SNS
   var total = DATA.sns.reduce(function (s, x) { return s + (typeof x.followers === "number" ? x.followers : 0); }, 0);
   DATA.sns.forEach(function (s) {
-    all('[data-sns="' + s.key + '"]').forEach(function (a) { a.href = s.url; });
+    all('[data-sns="' + s.key + '"]').forEach(function (a) {
+      a.href = s.url;
+      a.addEventListener("click", function () { track("click_sns", { platform: s.key }); });
+    });
     setNum('[data-f="' + s.key + '"]', s.followers, "man");
   });
   setNum("[data-total]", total, "man");
-  setText("[data-updated]", DATA.updated);
+  setText("[data-updated]", jdate(DATA.updated));
   var list = document.getElementById("breakdown");
   DATA.sns.filter(function (s) { return typeof s.followers === "number"; }).sort(function (a, b) { return b.followers - a.followers; }).forEach(function (s) {
     var share = total ? s.followers / total * 100 : 0;
@@ -374,7 +456,12 @@ var DATA = {
   var RING = 376.99;
   all("[data-ring]").forEach(function (r) { r.dataset.off = RING * (1 - leftPct / 100); r.style.strokeDashoffset = r.dataset.off; });
   all('[data-stock="bar-label"]').forEach(function (b) { b.setAttribute("aria-label", "残り" + left + "枚／" + DATA.stock.limit + "枚"); });
-  all("[data-shop]").forEach(function (a) { a.href = DATA.shop; });
+  all("[data-shop]").forEach(function (a) {
+    a.href = DATA.shop;
+    a.addEventListener("click", function () { track("click_shop", { place: a.closest("#stock") ? "stock" : "top" }); });
+  });
+  all('a[href="#contact"]').forEach(function (a) { a.addEventListener("click", function () { track("click_contact"); }); });
+  all("[data-open-about]").forEach(function (a) { a.addEventListener("click", function () { document.getElementById("about").open = true; }); });
   all('[data-sample="f"]').forEach(function (el) { el.hidden = !DATA.followersSample; });
   all('[data-sample="s"]').forEach(function (el) { el.hidden = !DATA.stockSample; });
 
@@ -464,9 +551,34 @@ var DATA = {
       "ご相談内容：",
       v("f-body") || "（なし）"
     ].join("\n");
-    document.getElementById("draft").value = "件名：" + subject + "\n\n" + body;
-    document.getElementById("done").hidden = false;
-    location.href = "mailto:" + DATA.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    var btn = form.querySelector(".submit");
+    function fallback() {
+      document.getElementById("draft").value = "件名：" + subject + "\n\n" + body;
+      document.getElementById("mailto").href = "mailto:" + DATA.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      document.getElementById("done").hidden = false;
+      track("form_fallback", { kind: kind() });
+    }
+    function sent() {
+      form.hidden = true;
+      document.getElementById("done").hidden = true;
+      document.getElementById("sent").hidden = false;
+      track("form_submit", { kind: kind() });
+    }
+    if (v("f-hp")) { sent(); return; }  // ボット対策
+    if (!DATA.form || !window.fetch) { fallback(); return; }
+    btn.disabled = true; btn.textContent = "送信中…";
+    fetch(DATA.form, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        _subject: subject, _template: "table", _captcha: "false",
+        "ご用件": kind(), "会社名": v("f-company"), "ご担当者名": v("f-name"), email: v("f-email"),
+        "ご希望の時期": v("f-when") || "未記入", "ご予算": v("f-budget") || "未記入", "ご相談内容": v("f-body") || "（なし）"
+      })
+    }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (j) { if (String(j.success) !== "true") throw j; sent(); })
+      .catch(fallback)
+      .then(function () { btn.disabled = false; btn.textContent = "送信する"; });
   });
 
   function copy(btn, text, target) {
@@ -491,12 +603,25 @@ var DATA = {
   if (!ctx) return;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var w = 0, h = 0, raf = 0;
-  var blobs = [
-    { c: "176,200,226", a: 0.9, r: 0.75, px: 0.10, py: 0.10, sx: 0.19, sy: 0.13, o: 0.0 },
-    { c: "232,214,190", a: 0.9, r: 0.65, px: 0.95, py: 0.35, sx: 0.13, sy: 0.17, o: 1.7 },
-    { c: "206,210,220", a: 0.9, r: 0.80, px: 0.25, py: 0.80, sx: 0.11, sy: 0.21, o: 3.1 },
-    { c: "255,255,255", a: 0.8, r: 0.55, px: 0.75, py: 0.95, sx: 0.17, sy: 0.11, o: 4.6 }
+  var shape = [
+    { r: 0.75, px: 0.10, py: 0.10, sx: 0.19, sy: 0.13, o: 0.0 },
+    { r: 0.65, px: 0.95, py: 0.35, sx: 0.13, sy: 0.17, o: 1.7 },
+    { r: 0.80, px: 0.25, py: 0.80, sx: 0.11, sy: 0.21, o: 3.1 },
+    { r: 0.55, px: 0.75, py: 0.95, sx: 0.17, sy: 0.11, o: 4.6 }
   ];
+  var PAL = {
+    light: { bg: "#E6E8EC", c: [["176,200,226", .9], ["232,214,190", .9], ["206,210,220", .9], ["255,255,255", .8]] },
+    dark:  { bg: "#0E0F12", c: [["34,50,80", .9], ["72,56,42", .7], ["40,42,50", .9], ["86,92,108", .45]] }
+  };
+  var mql = window.matchMedia("(prefers-color-scheme: dark)");
+  function pal() {
+    var t = document.documentElement.getAttribute("data-theme");
+    return PAL[t === "dark" || (t !== "light" && mql.matches) ? "dark" : "light"];
+  }
+  var P = pal();
+  function retheme() { P = pal(); if (reduce) draw(0); }
+  if (mql.addEventListener) mql.addEventListener("change", retheme);
+  if (window.MutationObserver) new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   function size() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     w = c.clientWidth; h = c.clientHeight;
@@ -505,14 +630,15 @@ var DATA = {
   }
   function draw(t) {
     var s = t / 1000;
-    ctx.fillStyle = "#E6E8EC"; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = P.bg; ctx.fillRect(0, 0, w, h);
     var R0 = Math.max(w, h);
-    blobs.forEach(function (b) {
+    shape.forEach(function (b, i) {
+      var col = P.c[i][0], al = P.c[i][1];
       var cx = w * (b.px + 0.15 * Math.sin(s * b.sx + b.o));
       var cy = h * (b.py + 0.10 * Math.cos(s * b.sy + b.o));
       var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R0 * b.r);
-      g.addColorStop(0, "rgba(" + b.c + "," + b.a + ")");
-      g.addColorStop(1, "rgba(" + b.c + ",0)");
+      g.addColorStop(0, "rgba(" + col + "," + al + ")");
+      g.addColorStop(1, "rgba(" + col + ",0)");
       ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
     });
   }

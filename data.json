@@ -1,0 +1,15 @@
+{
+  "updated": "2026-12-01",
+  "email": "ningenwaanimal1@gmail.com",
+  "form": "https://formsubmit.co/ajax/ningenwaanimal1@gmail.com",
+  "gaId": "",
+  "shop": "https://kouseigoods.theshop.jp/items/71299047",
+  "stock": { "limit": 1000, "sold": 222 },
+  "stockSample": false,
+  "followersSample": false,
+  "sns": [
+    { "key": "tiktok", "name": "TikTok", "url": "https://www.tiktok.com/@ningenspecial", "followers": 942600 },
+    { "key": "youtube", "name": "YouTube", "url": "https://www.youtube.com/@ningenspecial", "followers": 296000, "channelId": "UCdf6gKOERo5VycO3A_eWSnQ" },
+    { "key": "instagram", "name": "Instagram", "url": "https://www.instagram.com/ningenwaanimal/", "followers": 19500 }
+  ]
+}
