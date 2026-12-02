@@ -101,9 +101,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .stock-line { display: grid; gap: 8px; font-size: 13px; color: var(--fg2); }
 .stock-line strong { color: var(--fg); font-size: 15px; }
 
-.ask { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px; }
-.ask b { display: block; font-size: 14px; font-weight: 600; line-height: 1.4; }
-.ask small { display: block; font-size: 13px; color: var(--fg2); line-height: 1.4; }
+.ask { display: grid; gap: 8px; padding: 16px; scroll-margin-top: 16px; }
+.ask h2 { font-size: 17px; line-height: 1.4; font-weight: 700; }
+.ask p { font-size: 13px; line-height: 1.6; color: var(--fg2); }
+.ask .pill { justify-self: start; margin-top: 8px; }
 
 .more { justify-self: start; padding: 0 8px; font-size: 13px; color: var(--fg2); }
 .more:hover { color: var(--fg); }
@@ -261,13 +262,11 @@ footer .col { display: grid; gap: 16px; }
     </div>
   </article>
 
-  <div class="glass ask">
-    <div>
-      <b>お仕事・コラボ・資料請求</b>
-      <small>企業・ブランドの方へ</small>
-    </div>
-    <a class="pill ghost" href="#contact" data-open-contact>問い合わせる</a>
-  </div>
+  <section class="glass ask" id="contact" aria-labelledby="h-contact">
+    <h2 id="h-contact">企業・ブランドの皆さまへ</h2>
+    <p>PR・タイアップ、コラボ、媒体資料のご請求など、お気軽にご相談ください。まだ内容が決まっていない段階でも大丈夫です。</p>
+    <button class="pill" type="button" data-open-contact>問い合わせフォームを開く</button>
+  </section>
 
   <a class="more" href="#stats">フォロワー数と在庫をくわしく見る ↓</a>
 </div>
@@ -295,13 +294,6 @@ footer .col { display: grid; gap: 16px; }
       </div>
     </div>
     <a class="pill" data-shop target="_blank" rel="noopener" style="justify-self:start">BASEで購入する</a>
-  </section>
-
-  <section class="glass card" id="contact" aria-labelledby="h-contact">
-    <h2 id="h-contact">企業・ブランドの皆さまへ</h2>
-    <p class="desc">PR・タイアップ、コラボ、媒体資料のご請求など、お気軽にご相談ください。まだ内容が決まっていない段階でも大丈夫です。</p>
-
-    <button class="pill" type="button" data-open-contact style="justify-self:start">問い合わせフォームを開く</button>
   </section>
 </main>
 
