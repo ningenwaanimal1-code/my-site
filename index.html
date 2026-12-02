@@ -121,10 +121,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .stock-line { display: grid; gap: 8px; font-size: 13px; color: var(--fg2); }
 .stock-line strong { color: var(--fg); font-size: 15px; }
 
-.ask { display: grid; gap: 8px; padding: 16px; scroll-margin-top: 16px; }
+.ask { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px 16px; align-items: start; padding: 16px; scroll-margin-top: 16px; }
+.ask > :not(.ask-icon) { grid-column: 2; }
+.ask-icon { grid-row: 1 / span 3; align-self: center; width: 96px; height: 96px; border-radius: 20px; background: var(--glass-hi); border: 1px solid var(--edge); display: grid; place-items: center; }
+.ask-icon svg { width: 48px; height: 48px; fill: none; stroke: var(--fg); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .ask h2 { font-size: 17px; line-height: 1.4; font-weight: 700; }
 .ask p { font-size: 13px; line-height: 1.6; color: var(--fg2); }
-.ask .pill { justify-self: start; margin-top: 8px; }
+.ask .pill { justify-self: start; margin-top: 4px; }
 
 .more { justify-self: start; padding: 0 8px; font-size: 13px; color: var(--fg2); }
 .more:hover { color: var(--fg); }
@@ -284,6 +287,7 @@ footer .col { display: grid; gap: 16px; }
   </article>
 
   <section class="glass ask" id="contact" aria-labelledby="h-contact">
+    <div class="ask-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="11" width="36" height="26" rx="5"/><path d="m8 14 16 12 16-12"/></svg></div>
     <h2 id="h-contact">企業・ブランドの皆さまへ</h2>
     <p>PR・タイアップ、コラボ、媒体資料のご請求など、お気軽にご相談ください。まだ内容が決まっていない段階でも大丈夫です。</p>
     <button class="pill" type="button" data-open-contact>問い合わせフォームを開く</button>
