@@ -419,7 +419,7 @@ var DATA = /*DATA*/{
   "email": "ningenwaanimal1@gmail.com",
   "form": "https://formsubmit.co/ajax/d197aeda561422ead84ed116d9e2c1cb",
   "web3formsKey": "69f61be4-70f1-468a-82f3-3ee197e8f925",
-  "gaId": "",
+  "gaId": "G-73SD6GBEW2",
   "googleVerification": "1F1R5TEq0zNAcG5N8NaJFCoVg-9Wim5T_2Ns0rFrJFs",
   "shop": "https://kouseigoods.theshop.jp/items/71299047",
   "stock": {
@@ -478,6 +478,7 @@ var DATA = /*DATA*/{
     document.head.appendChild(gs);
     all("[data-ga-note]").forEach(function (el) { el.hidden = false; });
   }
+  all(".play").forEach(function (a) { a.addEventListener("click", function () { track("click_game"); }); });
   function setText(sel, v) { all(sel).forEach(function (el) { el.textContent = v; }); }
   // 数字を表示し、カウントアップ用に最終値を覚えておく
   function setNum(sel, value, fmt) {
@@ -492,7 +493,7 @@ var DATA = /*DATA*/{
   DATA.sns.forEach(function (s) {
     all('[data-sns="' + s.key + '"]').forEach(function (a) {
       a.href = s.url;
-      a.addEventListener("click", function () { track("click_sns", { platform: s.key }); });
+      a.addEventListener("click", function () { track("click_" + s.key); });
     });
     setNum('[data-f="' + s.key + '"]', s.followers, "man");
   });

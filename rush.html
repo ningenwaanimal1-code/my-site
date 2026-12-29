@@ -201,6 +201,20 @@ body.g-body { position: fixed; inset: 0; overflow: hidden; overscroll-behavior: 
 
 <script>
 {
+  const GA = "G-73SD6GBEW2";
+  if (GA) {
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date()); gtag("config", GA);
+    const s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA); document.head.appendChild(s);
+  }
+  window.gcount = (name, p) => { if (typeof window.gtag === "function") window.gtag("event", name, p || {}); };
+  const NAMES = { "g-go": "game_start", "g-again": "game_again", "g-shop": "click_shop_game", "g-shop0": "click_shop_game", "g-share": "game_share", "g-list0": "game_ranking", "g-list1": "game_ranking" };
+  document.addEventListener("click", e => { const b = e.target.closest?.("[id]"), k = b && NAMES[b.closest("a,button")?.id]; if (k) gcount(k); }, true);
+  document.addEventListener("submit", e => { if (e.target.id === "g-form") gcount("game_rank_submit"); }, true);
+}
+</script>
+<script>
+{
   /* ---- 数字の調整はここだけ ---- */
   const START = 1, SHOW = 44, MAX = 999, POWER = .4;
   /* はやさ Lv1〜5：gap＝投げる間かく（秒） v＝球の速さ hit＝強さ */
@@ -486,7 +500,7 @@ body.g-body { position: fixed; inset: 0; overflow: hidden; overscroll-behavior: 
   function begin() { if (sending) return; round++; board.start(); size(); total = 0; got = 0; lv = { speed: 1, big: 1, shield: 0 }; $("start").hidden = $("end").hidden = $("pause").hidden = true; enter(1, START); }
   function enter(s, men_) {
     stage = s; L = LEVELS[s - 1]; build(); n = men_; pz = px = tx = 0; shots = []; pops = []; puffs = []; fire = 0; boss = null; line1 = null; killed = 0; hurt = flash = safe = 0; won = false; keys = 0; beat = 0;
-    mode = "ready"; cd = 1.3; cdN = 4; count(`ステージ${s}`, true); hud();
+    mode = "ready"; cd = 1.3; cdN = 4; count(`ステージ${s}`, true); hud(); window.gcount?.("game_stage" + s);
   }
   function count(t, word) { $("count").hidden = !t; $("count").textContent = t; $("count").classList.toggle("word", !!word); }
   function finish(w) {
@@ -497,7 +511,7 @@ body.g-body { position: fixed; inset: 0; overflow: hidden; overscroll-behavior: 
   }
   function result() {
     const old = getBest(), isNew = got > old; if (isNew) setBest(got);
-    mode = "end"; count(""); $("res").textContent = got;
+    mode = "end"; count(""); $("res").textContent = got; window.gcount?.(won ? "game_clear" : "game_over", { stage, score: got });
     $("rank").textContent = won ? RANKS.find(r => got >= r[0])[1] : stage === LEVELS.length && boss ? (boss.form === 2 ? "魔王まで行った！" : "ラスボスまで行った！") : `ステージ${stage}でやられた…`;
     $("best1").textContent = isNew ? "自分の最高点！" : `自分の最高点 ${old}点`; $("best1").classList.toggle("new", isNew);
     $("say").hidden = $("text").hidden = true; $("form").hidden = !got; if (won) startFame("hall", { score: got }, showEnd); else showEnd();
