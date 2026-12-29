@@ -136,7 +136,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .play-pic { display: block; width: 96px; height: 96px; border-radius: 20px; border: 1px solid var(--edge); }
 .play b { display: block; font-size: 17px; line-height: 1.4; font-weight: 700; }
 .play small { display: block; font-size: 13px; line-height: 1.4; color: var(--fg2); }
-.play small:first-child { font-size: 12px; }
+.play small.play-tag { display: inline-block; margin-bottom: 4px; padding: 0 10px; border-radius: 999px; background: #D9480F; color: #fff; font-size: 12px; font-weight: 700; line-height: 22px; white-space: nowrap; }
 .play small span { display: inline-block; }
 @media (max-width: 359px) {
   .play { grid-template-columns: 96px minmax(0, 1fr); gap: 8px 16px; }
@@ -299,7 +299,7 @@ footer .col { display: grid; gap: 16px; }
 
   <a class="glass play" href="rush.html">
     <img class="play-pic" src="assets/rush.webp" alt="" width="96" height="96">
-    <span class="play-t"><small>ミニゲーム</small><b>人間ラッシュ</b><small><span>広告でよく見る</span><span>あのゲームが</span><span>無料でできます🤫</span></small></span>
+    <span class="play-t"><small class="play-tag">ミニゲーム</small><b>人間ラッシュ</b><small><span>広告でよく見る</span><span>あのゲームが</span><span>無料でできます🤫</span></small></span>
     <span class="pill">遊ぶ</span>
   </a>
 
