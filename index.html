@@ -102,6 +102,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .me h1 { font-size: 28px; line-height: 1.2; font-weight: 700; letter-spacing: -.01em; }
 .me p { font-size: 13px; color: var(--fg2); }
 
+.sum { display: flex; align-items: baseline; gap: 8px; padding: 0 8px; margin-bottom: -4px; font-size: 13px; color: var(--fg2); }
+.sum strong { font-size: 24px; line-height: 1.2; font-weight: 700; color: var(--fg); }
+
 .sns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .sns a { display: grid; gap: 8px; padding: 16px; border-radius: 20px; transition: transform .2s; }
 .sns a:hover { transform: translateY(-2px); }
@@ -291,6 +294,8 @@ footer .col { display: grid; gap: 16px; }
     </div>
   </header>
 
+  <p class="sum">総フォロワー <strong class="num"><span data-total>—</span>人</strong></p>
+
   <ul class="sns" id="sns-tiles" aria-label="SNS">
     <li><a class="glass" data-sns="tiktok" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#ic-tiktok"/></svg><span><b>TikTok</b><small class="num" data-f="tiktok">—</small></span></a></li>
     <li><a class="glass" data-sns="youtube" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#ic-youtube"/></svg><span><b>YouTube</b><small class="num" data-f="youtube">—</small></span></a></li>
@@ -447,7 +452,7 @@ var DATA = /*DATA*/{
       "key": "instagram",
       "name": "Instagram",
       "url": "https://www.instagram.com/ningenwaanimal/",
-      "followers": 19500
+      "followers": 21000
     }
   ]
 }/*END*/;
