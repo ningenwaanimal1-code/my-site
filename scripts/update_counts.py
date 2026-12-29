@@ -12,6 +12,7 @@ TikTok は誰でも使える公式APIがないため、手動で更新する。
 import json
 import os
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -45,6 +46,21 @@ FETCHERS = {
 }
 
 
+def why(e):
+    """失敗の理由を短く返す。URLや鍵は出さない（理由の名前だけ）。"""
+    if not isinstance(e, urllib.error.HTTPError):
+        return type(e).__name__
+    reasons = []
+    try:
+        err = json.load(e).get("error", {})
+        reasons = [x.get("reason") for x in err.get("errors", []) + err.get("details", [])]
+        reasons.append(err.get("status"))
+    except Exception:
+        pass
+    names = sorted({r for r in reasons if isinstance(r, str) and r.replace("_", "").isalnum()})
+    return " ".join([f"HTTP {e.code}"] + names)
+
+
 def update(data, env, fetchers=FETCHERS, today=None):
     """取れた分だけ data を書き換える。何か取れたら True。"""
     got_any = False
@@ -60,7 +76,7 @@ def update(data, env, fetchers=FETCHERS, today=None):
         try:
             n = fn(sns, secret)
         except Exception as e:  # 失敗しても他のSNSと今の数字は守る
-            print(f"{sns['name']}: 取得に失敗しました（{type(e).__name__}）", file=sys.stderr)
+            print(f"{sns['name']}: 取得に失敗しました（{why(e)}）", file=sys.stderr)
             continue
         if n <= 0:
             print(f"{sns['name']}: 0以下が返ってきたので無視します", file=sys.stderr)
