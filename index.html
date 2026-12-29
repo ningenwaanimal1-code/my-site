@@ -129,6 +129,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .ask p { font-size: 13px; line-height: 1.6; color: var(--fg2); }
 .ask .pill { justify-self: start; margin-top: 4px; }
 
+/* ゲームのカード */
+.play { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 12px 16px; transition: transform .2s; }
+.play:hover { transform: translateY(-2px); }
+.play:active { transform: scale(.98); }
+.play-pic { position: relative; display: block; height: 72px; }
+.play-pic img { position: absolute; left: 4px; top: 18px; transform: rotate(-12deg); filter: drop-shadow(0 6px 8px rgba(40, 48, 64, .18)); }
+.play-pic img + img { left: 54px; top: 0; transform: rotate(16deg); }
+.play b { display: block; font-size: 17px; line-height: 1.4; font-weight: 700; }
+.play small { display: block; font-size: 13px; line-height: 1.4; color: var(--fg2); }
+
 .more { justify-self: start; padding: 0 8px; font-size: 13px; color: var(--fg2); }
 .more:hover { color: var(--fg); }
 
@@ -168,6 +178,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .first > :nth-child(3) { animation-delay: .12s; }
 .first > :nth-child(4) { animation-delay: .18s; }
 .first > :nth-child(5) { animation-delay: .24s; }
+.first > :nth-child(6) { animation-delay: .3s; }
 .sns a:active { transform: scale(.97); }
 .pill { transition: opacity .2s, transform .2s; }
 .pill:active { transform: scale(.96); }
@@ -293,6 +304,12 @@ footer .col { display: grid; gap: 16px; }
     <button class="pill" type="button" data-open-contact>問い合わせフォームを開く</button>
   </section>
 
+  <a class="glass play" href="game.html">
+    <span class="play-pic" aria-hidden="true"><img src="assets/ningen-t.webp" alt="" width="56" height="51"><img src="assets/ningen-t.webp" alt="" width="40" height="37"></span>
+    <span><b>ゲームで遊ぶ</b><small>落ちてくる人間Tをキャッチ</small></span>
+    <span class="pill">遊ぶ</span>
+  </a>
+
   <a class="more" href="#stats">フォロワー数と在庫をくわしく見る ↓</a>
 </div>
 
@@ -373,6 +390,7 @@ footer .col { display: grid; gap: 16px; }
       <div>
         <p>お問い合わせフォームでいただいた会社名・お名前・メールアドレスなどの情報は、ご返信のためだけに使い、それ以外の目的には使いません。送信内容は、フォーム送信サービス「Web3Forms」を通じてメールで届きます。</p>
         <p data-ga-note hidden>このサイトでは、どのくらい見られているかを知るために Google アナリティクスを使っています。Cookie を使って、見られたページや押されたボタンなどの情報を集めますが、お名前やメールアドレスなど個人を特定する情報は集めません。</p>
+        <p>ゲームのランキングにのせたニックネームと点数は、データ保存サービス「Supabase」に保存し、このサイトで表示します。本名は入れないでください。</p>
         <p>フォロワー数と在庫の数は、表示している日付の時点のものです。</p>
       </div>
     </details>
