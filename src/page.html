@@ -82,15 +82,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .me h1 { font-size: 28px; line-height: 1.2; font-weight: 700; letter-spacing: -.01em; }
 .me p { font-size: 13px; color: var(--fg2); }
 
-/* 総フォロワー: 大きい数字と、SNSごとの割合をそれぞれの色で見せる帯 */
-.sum { position: relative; overflow: hidden; padding: 16px 20px 20px; border-radius: 24px; background: linear-gradient(115deg, rgba(37, 244, 238, .2), rgba(254, 44, 85, .16) 55%, rgba(247, 168, 59, .24)), var(--glass); }
-.sum-t { font-size: 13px; font-weight: 600; color: var(--fg2); }
-.sum-n { margin: 2px 0 12px; font-size: 56px; line-height: 1.1; font-weight: 800; letter-spacing: -.03em; color: var(--fg); }
-.sum-n small { margin-left: 4px; font-size: 20px; font-weight: 700; letter-spacing: 0; }
-.sum .bar { height: 10px; }
-.sum::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .55) 50%, transparent 60%); transform: translateX(-110%); }
-@media (prefers-reduced-motion: no-preference) { .sum::after { animation: sum-shine 1.3s ease-out 1.5s 1 both; } }
-@keyframes sum-shine { to { transform: translateX(110%); } }
+/* 総フォロワー: 1行の数字と、SNSごとの割合をそれぞれの色で見せる細い帯 */
+.sum { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 6px 8px; padding: 10px 16px 12px; border-radius: 16px; }
+.sum-t { font-size: 13px; color: var(--fg2); }
+.sum-n { font-size: 20px; line-height: 1.2; font-weight: 700; color: var(--fg); }
+.sum-n small { margin-left: 2px; font-size: 13px; font-weight: 600; }
+.sum .bar { grid-column: 1 / -1; height: 4px; }
 
 .sns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .sns a { display: grid; gap: 8px; padding: 16px; border-radius: 20px; transition: transform .2s; }
